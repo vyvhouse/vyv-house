@@ -26,10 +26,10 @@ const principles = [
 export function HousePrinciples({ lang }: { lang: Language }) {
   return (
     <section className="house-principles" aria-label="VYV House principles">
-      <div className="house-principles-shell">
+      <div className="shell house-principles-shell">
         <header className="house-principles-head">
-          <span>HOUSE_PROTOCOL</span>
-          <span>05 DEFAULTS</span>
+          <span>House protocol</span>
+          <span>05 defaults</span>
         </header>
         <ol>
           {principles.map((principle, index) => (

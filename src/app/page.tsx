@@ -37,13 +37,15 @@ export default async function Home({
       <Residents residents={residents} lang={lang} />
       <Guestbook entries={guestbookEntries} lang={lang} />
       <Protocol lang={lang} />
-      <section id="events" className="system-section events-section">
-        <SectionLabel index="04">RUNTIME / EVENTS</SectionLabel>
-        <EventsShowcase
-          lang={lang}
-          mode={eventMode}
-          eventsSlot={<EventGallery events={displayedEvents} lang={lang} emptyState={eventMode} />}
-        />
+      <section id="events" className="events-section">
+        <div className="shell">
+          <SectionLabel index="04">Events</SectionLabel>
+          <EventsShowcase
+            lang={lang}
+            mode={eventMode}
+            eventsSlot={<EventGallery events={displayedEvents} lang={lang} emptyState={eventMode} />}
+          />
+        </div>
       </section>
       <ContactAndFooter lang={lang} />
     </main>

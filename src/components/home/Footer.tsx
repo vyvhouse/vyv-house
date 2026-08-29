@@ -1,5 +1,4 @@
 import { ArrowUpRight, House, Mail, MapPin, Users } from "lucide-react";
-import Image from "next/image";
 import { Wordmark } from "./Brand";
 import { siteCopy, type Language } from "@/lib/i18n";
 
@@ -33,7 +32,8 @@ export function ContactAndFooter({ lang }: { lang: Language }) {
             <Wordmark />
             <div className="footer-partner">
               <span>Powered by</span>
-              <Image src="/hashed-logo-transparent.png" alt="Hashed" width={80} height={20} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/hashed-logo-transparent.png" alt="Hashed" width="80" height="20" />
             </div>
           </div>
           <p className="footer-tagline">{copy.footer}</p>

@@ -126,16 +126,16 @@ video {
   font-family: "Pretendard", var(--font-merlo);
 }
 
-/* Masthead — small text logo, no chrome */
+/* Masthead — letterhead on bone, not over photos */
 .masthead {
-  position: absolute;
-  inset: 0 0 auto;
+  position: relative;
   z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-20);
   padding: var(--spacing-20);
+  background: var(--color-bone);
 }
 
 .wordmark {
@@ -229,14 +229,11 @@ video {
 
 .photo-frame img,
 .photo-frame video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.photo-frame img {
-  position: absolute;
-  inset: 0;
 }
 
 .caption {
@@ -454,6 +451,10 @@ video {
     aspect-ratio: 4 / 5;
   }
 
+  .photo-frame video {
+    display: none;
+  }
+
   .rule-list h3,
   .rhythm-list h3,
   .display-word {
@@ -476,11 +477,5 @@ video {
 
   .photo-frame video {
     display: none;
-  }
-
-  .photo-frame.has-video {
-    background-image: var(--poster);
-    background-size: cover;
-    background-position: center;
   }
 }

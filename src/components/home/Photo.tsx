@@ -23,15 +23,8 @@ export function Photo({
 }: PhotoProps) {
   return (
     <figure className="photo">
-      <div
-        className={videoSrc ? "photo-frame has-video" : "photo-frame"}
-        style={videoSrc ? { "--poster": `url(${src})` } as React.CSSProperties : undefined}
-      >
-        {videoSrc ? (
-          <video autoPlay muted loop playsInline poster={src} aria-hidden={alt ? undefined : true}>
-            <source src={videoSrc} type="video/mp4" />
-          </video>
-        ) : width && height ? (
+      <div className="photo-frame">
+        {width && height ? (
           <Image
             src={src}
             alt={alt}
@@ -44,6 +37,11 @@ export function Photo({
         ) : (
           <Image src={src} alt={alt} fill sizes={sizes} priority={priority} />
         )}
+        {videoSrc ? (
+          <video autoPlay muted loop playsInline poster={src} aria-hidden="true">
+            <source src={videoSrc} type="video/mp4" />
+          </video>
+        ) : null}
       </div>
       {caption ? <figcaption className="caption">{caption}</figcaption> : null}
     </figure>

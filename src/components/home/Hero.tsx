@@ -1,50 +1,76 @@
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
-import { siteCopy, type Language } from "@/lib/i18n";
+import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { siteCopy, type Language } from "@/lib/i18n";
 
 export function Hero({ residentCount, lang }: { residentCount: number; lang: Language }) {
   const { hero, proof } = siteCopy[lang];
+  const captions =
+    lang === "ko"
+      ? {
+          film: "하우스의 하루 — 영상 기록",
+          dinner: "저녁 식탁, 공용 주방",
+          table: "긴 테이블에 모인 사람들",
+        }
+      : {
+          film: "A day in the house — moving record",
+          dinner: "Dinner at the shared kitchen",
+          table: "Gathered around the long table",
+        };
+
   return (
-    <>
-      <section className="hero-system">
-        <video
-          className="hero-film"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/photos/house-dinner.webp"
-          aria-hidden="true"
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
-        <div className="hero-film-wash" />
-        <div className="cursor-heading">
-          <span>{hero.label}</span>
-          <h1>{hero.title}</h1>
-          <p><em>{hero.subtitle}</em></p>
-        </div>
-        <div className="hero-foot">
-          <div className="hero-intro">
-            <p>{hero.body}</p>
-            <div className="hero-actions">
-              <a href="#contact" className="hero-primary">{lang === "ko" ? "함께하기" : "Join the house"} <ArrowUpRight size={15} /></a>
-              <Link href={lang === "ko" ? "/album?lang=ko" : "/album"} className="hero-secondary">{hero.cta}</Link>
-            </div>
+    <section id="hero" aria-label="VYV House">
+      <div className="plate-row" style={{ "--plates": 3, "--plate-height": "66vh" } as CSSProperties}>
+        <figure>
+          <div className="plate-media">
+            <video autoPlay muted loop playsInline poster="/photos/house-dinner.webp">
+              <source src="/hero-video.mp4" type="video/mp4" />
+            </video>
           </div>
-          <div className="hero-meta">
-            <span><MapPin size={13} /> {hero.location}</span>
-            <span>{residentCount} {hero.online}</span>
+          <figcaption>{captions.film}</figcaption>
+        </figure>
+        <figure>
+          <div className="plate-media">
+            <Image
+              src="/photos/house-dinner.webp"
+              alt={lang === "ko" ? "VYV House의 저녁 식사" : "Dinner at VYV House"}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
+              priority
+            />
           </div>
-          <a className="hero-scroll" href="#residents" aria-label={lang === "ko" ? "계속 보기" : "Explore the house"}><ArrowDown size={18} /></a>
-        </div>
-      </section>
-      <section className="proof-strip" aria-label="House summary">
-        <div><span>01 / {proof.format}</span><strong>{proof.residency}</strong></div>
-        <div><span>02 / {proof.residents}</span><strong>{residentCount} {proof.people}</strong></div>
-        <div><span>03 / {proof.location}</span><strong>{proof.city}</strong></div>
-        <div><span>04 / {proof.status}</span><strong className="online"><span className="status-dot" /> {proof.open}</strong></div>
-      </section>
-    </>
+          <figcaption>{captions.dinner}</figcaption>
+        </figure>
+        <figure>
+          <div className="plate-media">
+            <Image
+              src="/photos/house-table.webp"
+              alt={lang === "ko" ? "VYV House의 긴 테이블" : "The long table at VYV House"}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
+              priority
+            />
+          </div>
+          <figcaption>{captions.table}</figcaption>
+        </figure>
+      </div>
+
+      <div className="section-marker">
+        <h1 className="display-word">VYV HOUSE</h1>
+        <span className="marker-note">
+          {hero.title} {hero.subtitle} — {hero.description}
+        </span>
+      </div>
+
+      <div className="intro-passage">
+        <p>
+          {hero.headline} {hero.body}
+        </p>
+        <span className="caption">
+          {proof.residency} · {residentCount} {proof.people} · {proof.city} ·{" "}
+          <Link href={lang === "ko" ? "/album?lang=ko" : "/album"}>{hero.cta}</Link>
+        </span>
+      </div>
+    </section>
   );
 }

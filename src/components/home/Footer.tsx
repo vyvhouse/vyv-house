@@ -1,31 +1,45 @@
-import { ArrowUpRight, House, Mail, MapPin, Users } from "lucide-react";
-import Image from "next/image";
-import { Wordmark } from "./Brand";
+import Link from "next/link";
 import { siteCopy, type Language } from "@/lib/i18n";
 
 export function ContactAndFooter({ lang }: { lang: Language }) {
   const copy = siteCopy[lang].contact;
+  const nav = siteCopy[lang].nav;
   return (
     <>
-      <section id="contact" className="contact-section">
-        <div className="contact-shell">
-          <div className="contact-copy">
-            <div className="contact-title"><span>{copy.label}</span><h2>{copy.headline}</h2></div>
-            <p>{copy.body}</p>
-          </div>
-          <a href="mailto:hello@vyv.house" className="contact-mail"><span>hello@vyv.house</span><ArrowUpRight size={28} /></a>
-          <div className="contact-details"><span><MapPin size={15} /> {copy.location}</span><span><Users size={15} /> {copy.listed}</span><span><House size={15} /> {copy.visits}</span></div>
+      <section id="contact" className="rust-panel" aria-label={copy.headline}>
+        <div className="panel-columns">
+          <h2 className="subheading">{copy.headline}</h2>
+          <p>
+            {copy.body} <a href="mailto:hello@vyv.house">hello@vyv.house</a>
+          </p>
+          <p>
+            {copy.location}. {copy.listed}. {copy.visits}.
+          </p>
         </div>
       </section>
-      <footer className="system-footer">
-        <div className="footer-shell">
-          <Wordmark />
-          <div className="footer-partner">
-            <span>Powered by</span>
-            <Image src="/hashed-logo-transparent.png" alt="Hashed" width={1280} height={324} />
+
+      <footer className="footer-band">
+        <div>
+          <span className="caption">VYV HOUSE</span>
+          <p>{copy.footer}</p>
+        </div>
+        <div>
+          <span className="caption">{lang === "ko" ? "연락" : "Contact"}</span>
+          <div className="footer-links">
+            <a href="mailto:hello@vyv.house">hello@vyv.house</a>
+            <a href="https://github.com/vyvhouse/vyv-house" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <Link href={lang === "ko" ? "/album?lang=ko" : "/album"}>
+              {lang === "ko" ? "하우스 앨범" : "House album"}
+            </Link>
           </div>
-          <p className="footer-tagline">{copy.footer}</p>
-          <div className="footer-links"><a href="https://github.com/vyvhouse/vyv-house" target="_blank" rel="noreferrer">GitHub</a><a href="mailto:hello@vyv.house"><Mail size={14} /> {siteCopy[lang].nav.contact}</a></div>
+        </div>
+        <div>
+          <span className="caption">{lang === "ko" ? "크레딧" : "Credits"}</span>
+          <p>
+            Powered by Hashed · Seoul, KR · {nav.contact}: hello@vyv.house
+          </p>
         </div>
       </footer>
     </>

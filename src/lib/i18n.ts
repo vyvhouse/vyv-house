@@ -2,7 +2,7 @@ export type Language = "en" | "ko";
 
 export const siteCopy = {
   en: {
-    nav: { residents: "Residents", protocol: "Protocol", events: "Events", guestbook: "Guestbook", contact: "Contact", meet: "Meet the house" },
+    nav: { residents: "Residents", protocol: "Protocol", events: "Events", guestbook: "Guestbook", contact: "Contact", meet: "Meet the house", chat: "Let's chat" },
     hero: {
       label: "VYV HOUSE", title: "Live close.", subtitle: "Build with focus.", description: "A builder residency in Seoul.",
       online: "residents online", headline: "Build alongside people who care about the work.", body: "Shared meals, direct feedback, deep focus, and enough room for ambitious ideas to become real.", location: "Seoul, South Korea", cta: "View the album",
@@ -30,7 +30,7 @@ export const siteCopy = {
     contact: { label: "NEW SESSION?", headline: "Build from here.", body: "Applications, collaborations, visits, and dinner conversations all start with context.", location: "Seoul / exact location shared privately", listed: "Residents listed publicly", visits: "Visits open by context", footer: "A living system for people who build." },
   },
   ko: {
-    nav: { residents: "거주자", protocol: "생활 원칙", events: "이벤트", guestbook: "방명록", contact: "연락하기", meet: "하우스 둘러보기" },
+    nav: { residents: "거주자", protocol: "생활 원칙", events: "이벤트", guestbook: "방명록", contact: "연락하기", meet: "하우스 둘러보기", chat: "이야기하기" },
     hero: {
       label: "VYV HOUSE", title: "가까이 살고.", subtitle: "깊이 몰입합니다.", description: "서울의 빌더 레지던시.",
       online: "명이 함께하는 중", headline: "좋은 작업을 진심으로 대하는 사람들과 함께 만드세요.", body: "함께 식사하고, 솔직히 피드백하고, 깊이 몰입하며, 큰 아이디어가 현실이 될 충분한 공간을 나눕니다.", location: "대한민국 서울", cta: "앨범 보기",

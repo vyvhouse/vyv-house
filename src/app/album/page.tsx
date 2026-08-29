@@ -23,18 +23,45 @@ export default async function AlbumPage({ searchParams }: { searchParams: Promis
   const { lang: requestedLanguage } = await searchParams;
   const lang: Language = requestedLanguage === "ko" ? "ko" : "en";
   const groups = Map.groupBy(albumPhotos, (photo) => photo.capturedAt.slice(0, 7));
-  const copy = lang === "ko"
-    ? { back: "홈으로", label: "VYV HOUSE / ARCHIVE", title: "하우스 앨범", intro: "함께 살고, 만들고, 나눈 시간들을 촬영일 순서로 기록합니다.", count: `${albumPhotos.length}장의 기록`, open: "크게 보기", closing: "집은 함께 만든 순간들로 기억됩니다.", closingLabel: "VYV HOUSE / SEOUL" }
-    : { back: "Back home", label: "VYV HOUSE / ARCHIVE", title: "House album", intro: "A chronological record of living, building, and sharing a house in Seoul.", count: `${albumPhotos.length} photographs`, open: "Open image", closing: "A house is remembered through the moments made together.", closingLabel: "VYV HOUSE / SEOUL" };
+  const copy =
+    lang === "ko"
+      ? {
+          back: "홈으로",
+          label: "VYV House / Archive",
+          title: "하우스 앨범",
+          intro: "함께 살고, 만들고, 나눈 시간들을 촬영일 순서로 기록합니다.",
+          count: `${albumPhotos.length}장의 기록`,
+          open: "크게 보기",
+          closing: "집은 함께 만든 순간들로 기억됩니다.",
+          closingLabel: "VYV House / Seoul",
+        }
+      : {
+          back: "Back home",
+          label: "VYV House / Archive",
+          title: "House album",
+          intro: "A chronological record of living, building, and sharing a house in Seoul.",
+          count: `${albumPhotos.length} photographs`,
+          open: "Open image",
+          closing: "A house is remembered through the moments made together.",
+          closingLabel: "VYV House / Seoul",
+        };
 
   return (
     <main className="album-page" lang={lang}>
       <header className="album-nav">
-        <Link href={lang === "ko" ? "/?lang=ko" : "/"} aria-label={copy.back}><Wordmark /></Link>
-        <Link className="album-back" href={lang === "ko" ? "/?lang=ko" : "/"}><ArrowLeft size={13} /> {copy.back}</Link>
+        <Link href={lang === "ko" ? "/?lang=ko" : "/"} aria-label={copy.back}>
+          <Wordmark />
+        </Link>
+        <Link className="album-back" href={lang === "ko" ? "/?lang=ko" : "/"}>
+          <ArrowLeft size={13} strokeWidth={1.5} /> {copy.back}
+        </Link>
         <div className="language-switcher" aria-label={lang === "ko" ? "언어 선택" : "Language selection"}>
-          <Link href="/album" className={lang === "en" ? "is-active" : undefined}>EN</Link>
-          <Link href="/album?lang=ko" className={lang === "ko" ? "is-active" : undefined}>KO</Link>
+          <Link href="/album" className={lang === "en" ? "is-active" : undefined}>
+            EN
+          </Link>
+          <Link href="/album?lang=ko" className={lang === "ko" ? "is-active" : undefined}>
+            KO
+          </Link>
         </div>
       </header>
 
@@ -53,7 +80,7 @@ export default async function AlbumPage({ searchParams }: { searchParams: Promis
             <header>
               <span>{String(groupIndex + 1).padStart(2, "0")}</span>
               <h2 id={`month-${month}`}>{monthFormatters[lang].format(new Date(`${month}-01T00:00:00Z`))}</h2>
-              <span>{photos.length.toString().padStart(2, "0")} IMAGES</span>
+              <span>{photos.length.toString().padStart(2, "0")} images</span>
             </header>
             <div className="album-grid">
               {photos.map((photo, index) => (
@@ -67,11 +94,11 @@ export default async function AlbumPage({ searchParams }: { searchParams: Promis
                       sizes="(max-width: 700px) 45vw, (max-width: 1100px) 50vw, 33vw"
                       loading={groupIndex === 0 && index < 4 ? "eager" : "lazy"}
                     />
-                    <ArrowUpRight size={14} />
+                    <ArrowUpRight size={14} strokeWidth={1.5} />
                   </a>
                   <figcaption>
                     <span>{dateFormatters[lang].format(new Date(photo.capturedAt))}</span>
-                    <span>{photo.id.replace("img_", "FRAME ")}</span>
+                    <span>{photo.id.replace("img_", "Frame ")}</span>
                   </figcaption>
                 </figure>
               ))}
@@ -84,7 +111,9 @@ export default async function AlbumPage({ searchParams }: { searchParams: Promis
         <div>
           <span>{copy.closingLabel}</span>
           <h2>{copy.closing}</h2>
-          <Link href={lang === "ko" ? "/?lang=ko" : "/"}>{copy.back} <ArrowRight size={15} /></Link>
+          <Link href={lang === "ko" ? "/?lang=ko" : "/"} className="btn-pill">
+            {copy.back} <ArrowRight size={15} strokeWidth={1.5} />
+          </Link>
         </div>
       </section>
     </main>

@@ -12,7 +12,7 @@ export function Wordmark() {
 
 export function SectionLabel({ children, index }: { children: ReactNode; index: string }) {
   return (
-    <div className="system-label">
+    <div className="section-label">
       <span>{index}</span>
       <span>{children}</span>
     </div>

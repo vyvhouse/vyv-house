@@ -1,35 +1,17 @@
 import type { Metadata } from "next";
-import { Gowun_Batang, Hahmlet, IBM_Plex_Mono, Instrument_Serif, Inter } from "next/font/google";
+import { Space_Grotesk, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-scto-grotesk-a",
   subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
+  weight: ["300", "500"],
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
+const sourceSans = Source_Sans_3({
+  variable: "--font-merlo",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const gowunBatang = Gowun_Batang({
-  variable: "--font-korean-serif",
-  weight: ["400", "700"],
-  preload: false,
-});
-
-const hahmlet = Hahmlet({
-  variable: "--font-korean-editorial",
-  weight: "variable",
-  preload: false,
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
+  weight: ["400"],
 });
 
 const metaTitle = "VYV House — Live close. Build with focus.";
@@ -81,13 +63,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${ibmPlexMono.variable} ${gowunBatang.variable} ${hahmlet.variable} ${instrumentSerif.variable} antialiased`}
+      className={`${spaceGrotesk.variable} ${sourceSans.variable} antialiased`}
     >
-      <body
-        className="min-h-screen"
-      >
-        {children}
-      </body>
+      <body className="min-h-screen">{children}</body>
     </html>
   );
 }

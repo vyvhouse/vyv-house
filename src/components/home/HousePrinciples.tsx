@@ -1,4 +1,5 @@
 import type { Language } from "@/lib/i18n";
+import { DisplayWord } from "./Brand";
 
 const principles = [
   {
@@ -25,18 +26,21 @@ const principles = [
 
 export function HousePrinciples({ lang }: { lang: Language }) {
   return (
-    <section className="house-principles" aria-label="VYV House principles">
-      <div className="house-principles-shell">
+    <section className="house-principles rust-panel" aria-label="VYV House principles">
+      <DisplayWord>HOUSE</DisplayWord>
+      <div className="house-principles-shell" style={{ paddingTop: 0 }}>
         <header className="house-principles-head">
-          <span>HOUSE_PROTOCOL</span>
-          <span>05 DEFAULTS</span>
+          <span>{lang === "ko" ? "하우스 원칙" : "House defaults"}</span>
+          <span>05</span>
         </header>
         <ol>
           {principles.map((principle, index) => (
             <li key={principle.text}>
               <span>{String(index + 1).padStart(2, "0")}</span>
-              <p>{principle.text}</p>
-              {lang === "ko" ? <small>{principle.ko}</small> : null}
+              <div>
+                <p>{lang === "ko" ? principle.ko : principle.text}</p>
+                {lang === "ko" ? <small>{principle.text}</small> : null}
+              </div>
             </li>
           ))}
         </ol>

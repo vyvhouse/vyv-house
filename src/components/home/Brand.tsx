@@ -12,11 +12,23 @@ export function Wordmark() {
 
 export function SectionLabel({ children, index }: { children: ReactNode; index: string }) {
   return (
-    <div className="system-label">
+    <div className="system-label caption" style={{ display: "flex", gap: 20, padding: "0 20px 20px", opacity: 0.55 }}>
       <span>{index}</span>
       <span>{children}</span>
     </div>
   );
+}
+
+export function DisplayWord({
+  children,
+  light = false,
+  className = "",
+}: {
+  children: ReactNode;
+  light?: boolean;
+  className?: string;
+}) {
+  return <h2 className={`display-word${light ? " is-light" : ""} ${className}`.trim()}>{children}</h2>;
 }
 
 export function XIcon({ size = 13 }: { size?: number }) {

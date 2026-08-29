@@ -74,14 +74,8 @@ export function Story({ lang }: { lang: Language }) {
                 <Image src={step.image} alt={step.alt} fill sizes="(max-width: 700px) 100vw, 33vw" />
               </div>
               <figcaption className="caption">
-                {step.number} — {step.caption}
+                {step.number} — {step.title}. {step.caption} {step.body}
               </figcaption>
-              <h3 className="body-copy" style={{ marginTop: 12 }}>
-                {step.title}
-              </h3>
-              <p className="caption" style={{ marginTop: 8 }}>
-                {step.body}
-              </p>
             </figure>
           ))}
         </div>

@@ -231,25 +231,15 @@ img {
 .image-row .photo-frame {
   display: flex;
   flex-direction: column;
+  padding: 0 0 var(--spacing-20);
 }
 
 .image-row .photo-frame__media {
   flex: 1;
 }
 
-.image-row .photo-frame {
-  padding: 0 var(--gutter) var(--spacing-20);
-}
-
-.image-row--bleed .photo-frame {
-  padding-inline: 0;
-}
-
-.image-row--bleed .photo-frame:first-child {
-  padding-left: 0;
-}
-
-.image-row--bleed .caption {
+.image-row .caption,
+.image-row .body-copy {
   padding-inline: var(--gutter);
 }
 
@@ -536,7 +526,7 @@ img {
 
 .resident-row {
   min-width: 0;
-  padding: 0 var(--gutter) var(--section-gap);
+  padding: 0 0 var(--section-gap);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-12);
@@ -547,7 +537,17 @@ img {
   aspect-ratio: 1 / 1;
   overflow: hidden;
   border: 1px solid var(--color-ink);
+  border-radius: 0;
   background: var(--color-bone);
+}
+
+.resident-index,
+.resident-person,
+.resident-role,
+.resident-description,
+.resident-stack,
+.resident-links {
+  padding-inline: var(--gutter);
 }
 
 .resident-portrait img {
@@ -1092,7 +1092,7 @@ img {
 .album-grid figure {
   margin: 0;
   min-width: 0;
-  padding: 0 var(--gutter) var(--section-gap);
+  padding: 0 0 var(--section-gap);
 }
 
 .album-grid a {
@@ -1100,6 +1100,7 @@ img {
   display: block;
   overflow: hidden;
   border: 1px solid var(--color-ink);
+  border-radius: 0;
   background: var(--color-bone);
 }
 
@@ -1117,6 +1118,7 @@ img {
   justify-content: space-between;
   gap: var(--spacing-12);
   margin-top: var(--spacing-10);
+  padding-inline: var(--gutter);
   font-family: var(--font-body);
   font-size: var(--text-caption);
   line-height: var(--leading-caption);

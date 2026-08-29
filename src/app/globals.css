@@ -515,7 +515,8 @@ img { max-width: 100%; display: block; }
   background: transparent;
 }
 .service-grid li:nth-child(2n) { border-right: 0; }
-.service-grid li:nth-last-child(-n+2) { border-bottom: 0; }
+.service-grid li:last-child { border-bottom: 0; }
+.service-grid:has(li:nth-child(even):last-child) li:nth-last-child(-n+2) { border-bottom: 0; }
 .service-grid li:last-child:nth-child(odd) {
   grid-column: 1 / -1;
   border-right: 0;

@@ -5,7 +5,6 @@ import { Hero } from "@/components/home/Hero";
 import { HousePrinciples } from "@/components/home/HousePrinciples";
 import { Protocol } from "@/components/home/Protocol";
 import { Residents } from "@/components/home/Residents";
-import { SectionLabel } from "@/components/home/Brand";
 import { Story } from "@/components/home/Story";
 import { guestbookEntries } from "@/data/guestbook";
 import { residents } from "@/data/residents";
@@ -37,8 +36,7 @@ export default async function Home({
       <Residents residents={residents} lang={lang} />
       <Guestbook entries={guestbookEntries} lang={lang} />
       <Protocol lang={lang} />
-      <section id="events" className="system-section events-section">
-        <SectionLabel index="04">RUNTIME / EVENTS</SectionLabel>
+      <section id="events" className="bone-panel events-section">
         <EventsShowcase
           lang={lang}
           mode={eventMode}

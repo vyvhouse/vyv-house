@@ -1,4 +1,5 @@
 import type { Language } from "@/lib/i18n";
+import { DisplayMarker } from "./Brand";
 
 const principles = [
   {
@@ -25,22 +26,23 @@ const principles = [
 
 export function HousePrinciples({ lang }: { lang: Language }) {
   return (
-    <section className="house-principles" aria-label="VYV House principles">
-      <div className="house-principles-shell">
-        <header className="house-principles-head">
-          <span>HOUSE_PROTOCOL</span>
-          <span>05 DEFAULTS</span>
-        </header>
-        <ol>
-          {principles.map((principle, index) => (
-            <li key={principle.text}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
+    <section className="rust-panel house-principles" aria-label="VYV House principles">
+      <header className="house-principles-head">
+        <span>{lang === "ko" ? "하우스 원칙" : "House principles"}</span>
+        <span>05</span>
+      </header>
+      <ol>
+        {principles.map((principle, index) => (
+          <li key={principle.text}>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <div>
               <p>{principle.text}</p>
               {lang === "ko" ? <small>{principle.ko}</small> : null}
-            </li>
-          ))}
-        </ol>
-      </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <DisplayMarker>ABOUT</DisplayMarker>
     </section>
   );
 }

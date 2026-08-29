@@ -10,13 +10,8 @@ export function Wordmark() {
   );
 }
 
-export function SectionLabel({ children, index }: { children: ReactNode; index: string }) {
-  return (
-    <div className="system-label">
-      <span>{index}</span>
-      <span>{children}</span>
-    </div>
-  );
+export function DisplayMarker({ children }: { children: ReactNode }) {
+  return <p className="display-marker">{children}</p>;
 }
 
 export function XIcon({ size = 13 }: { size?: number }) {

@@ -6,7 +6,9 @@ export function Header({ lang }: { lang: Language }) {
   const copy = siteCopy[lang].nav;
   return (
     <header className="system-nav">
-      <a href="#top" aria-label="VYV House home"><Wordmark /></a>
+      <a href="#top" aria-label="VYV House home">
+        <Wordmark />
+      </a>
       <nav aria-label={lang === "ko" ? "주요 메뉴" : "Main navigation"}>
         <a href="#residents">{copy.residents}</a>
         <a href="#protocol">{copy.protocol}</a>
@@ -15,9 +17,16 @@ export function Header({ lang }: { lang: Language }) {
       </nav>
       <div className="nav-actions">
         <div className="language-switcher" aria-label={lang === "ko" ? "언어 선택" : "Language selection"}>
-          <Link href="/" className={lang === "en" ? "is-active" : undefined} aria-current={lang === "en" ? "page" : undefined}>EN</Link>
-          <Link href="/?lang=ko" className={lang === "ko" ? "is-active" : undefined} aria-current={lang === "ko" ? "page" : undefined}>KO</Link>
+          <Link href="/" className={lang === "en" ? "is-active" : undefined} aria-current={lang === "en" ? "page" : undefined}>
+            EN
+          </Link>
+          <Link href="/?lang=ko" className={lang === "ko" ? "is-active" : undefined} aria-current={lang === "ko" ? "page" : undefined}>
+            KO
+          </Link>
         </div>
+        <a href="#contact" className="btn-ghost nav-chat">
+          {lang === "ko" ? "문의하기" : "Let's chat"}
+        </a>
       </div>
     </header>
   );

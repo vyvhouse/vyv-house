@@ -10,11 +10,27 @@ export function ContactAndFooter({ lang }: { lang: Language }) {
       <section id="contact" className="contact-section">
         <div className="contact-shell">
           <div className="contact-copy">
-            <div className="contact-title"><span>{copy.label}</span><h2>{copy.headline}</h2></div>
+            <div className="contact-title">
+              <span>{copy.label}</span>
+              <h2>{copy.headline}</h2>
+            </div>
             <p>{copy.body}</p>
           </div>
-          <a href="mailto:hello@vyv.house" className="contact-mail"><span>hello@vyv.house</span><ArrowUpRight size={28} /></a>
-          <div className="contact-details"><span><MapPin size={15} /> {copy.location}</span><span><Users size={15} /> {copy.listed}</span><span><House size={15} /> {copy.visits}</span></div>
+          <a href="mailto:hello@vyv.house" className="contact-mail">
+            <span>hello@vyv.house</span>
+            <ArrowUpRight size={28} strokeWidth={1.5} />
+          </a>
+          <div className="contact-details">
+            <span>
+              <MapPin size={15} strokeWidth={1.5} /> {copy.location}
+            </span>
+            <span>
+              <Users size={15} strokeWidth={1.5} /> {copy.listed}
+            </span>
+            <span>
+              <House size={15} strokeWidth={1.5} /> {copy.visits}
+            </span>
+          </div>
         </div>
       </section>
       <footer className="system-footer">
@@ -25,7 +41,14 @@ export function ContactAndFooter({ lang }: { lang: Language }) {
             <Image src="/hashed-logo-transparent.png" alt="Hashed" width={1280} height={324} />
           </div>
           <p className="footer-tagline">{copy.footer}</p>
-          <div className="footer-links"><a href="https://github.com/vyvhouse/vyv-house" target="_blank" rel="noreferrer">GitHub</a><a href="mailto:hello@vyv.house"><Mail size={14} /> {siteCopy[lang].nav.contact}</a></div>
+          <div className="footer-links">
+            <a href="https://github.com/vyvhouse/vyv-house" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a href="mailto:hello@vyv.house">
+              <Mail size={14} strokeWidth={1.5} /> {siteCopy[lang].nav.contact}
+            </a>
+          </div>
         </div>
       </footer>
     </>

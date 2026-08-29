@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { siteCopy, type Language } from "@/lib/i18n";
 import Link from "next/link";
 
@@ -19,31 +19,54 @@ export function Hero({ residentCount, lang }: { residentCount: number; lang: Lan
           <source src="/hero-video.mp4" type="video/mp4" />
         </video>
         <div className="hero-film-wash" />
-        <div className="cursor-heading">
-          <span>{hero.label}</span>
-          <h1>{hero.title}</h1>
-          <p><em>{hero.subtitle}</em></p>
-        </div>
-        <div className="hero-foot">
-          <div className="hero-intro">
-            <p>{hero.body}</p>
-            <div className="hero-actions">
-              <a href="#contact" className="hero-primary">{lang === "ko" ? "함께하기" : "Join the house"} <ArrowUpRight size={15} /></a>
-              <Link href={lang === "ko" ? "/album?lang=ko" : "/album"} className="hero-secondary">{hero.cta}</Link>
-            </div>
+        <div className="hero-content">
+          <div className="status-badge">
+            <span className="status-dot" aria-hidden="true" />
+            {residentCount} {hero.online}
           </div>
-          <div className="hero-meta">
-            <span><MapPin size={13} /> {hero.location}</span>
-            <span>{residentCount} {hero.online}</span>
+          <p className="hero-kicker">{hero.label}</p>
+          <h1 className="hero-display">
+            {hero.title} <em>{hero.subtitle}</em>
+          </h1>
+          <p className="hero-sub">{hero.headline}</p>
+          <p className="hero-body">{hero.body}</p>
+          <div className="hero-actions">
+            <a href="#contact" className="btn-pill">
+              {lang === "ko" ? "함께하기" : "Start now"} <ArrowUpRight size={15} strokeWidth={1.5} />
+            </a>
+            <Link href={lang === "ko" ? "/album?lang=ko" : "/album"} className="btn-ghost">
+              {hero.cta}
+            </Link>
           </div>
-          <a className="hero-scroll" href="#residents" aria-label={lang === "ko" ? "계속 보기" : "Explore the house"}><ArrowDown size={18} /></a>
+          <div className="hero-meta-row">
+            <span>
+              <MapPin size={13} strokeWidth={1.5} /> {hero.location}
+            </span>
+            <span>{proof.open}</span>
+          </div>
         </div>
       </section>
       <section className="proof-strip" aria-label="House summary">
-        <div><span>01 / {proof.format}</span><strong>{proof.residency}</strong></div>
-        <div><span>02 / {proof.residents}</span><strong>{residentCount} {proof.people}</strong></div>
-        <div><span>03 / {proof.location}</span><strong>{proof.city}</strong></div>
-        <div><span>04 / {proof.status}</span><strong className="online"><span className="status-dot" /> {proof.open}</strong></div>
+        <div>
+          <span>01 / {proof.format}</span>
+          <strong>{proof.residency}</strong>
+        </div>
+        <div>
+          <span>02 / {proof.residents}</span>
+          <strong>
+            {residentCount} {proof.people}
+          </strong>
+        </div>
+        <div>
+          <span>03 / {proof.location}</span>
+          <strong>{proof.city}</strong>
+        </div>
+        <div>
+          <span>04 / {proof.status}</span>
+          <strong className="online">
+            <span className="status-dot" /> {proof.open}
+          </strong>
+        </div>
       </section>
     </>
   );

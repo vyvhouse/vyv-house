@@ -82,6 +82,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${ibmPlexMono.variable} ${gowunBatang.variable} ${hahmlet.variable} ${instrumentSerif.variable} antialiased`}
+      data-scroll-behavior="smooth"
     >
       <body
         className="min-h-screen"

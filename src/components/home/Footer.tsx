@@ -33,7 +33,7 @@ export function ContactAndFooter({ lang }: { lang: Language }) {
             <Wordmark />
             <div className="footer-partner">
               <span>Powered by</span>
-              <Image src="/hashed-logo-transparent.png" alt="Hashed" width={1280} height={324} />
+              <Image src="/hashed-logo-transparent.png" alt="Hashed" width={80} height={20} />
             </div>
           </div>
           <p className="footer-tagline">{copy.footer}</p>

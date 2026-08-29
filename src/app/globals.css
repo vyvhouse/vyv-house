@@ -1167,11 +1167,11 @@ img, video { max-width: 100%; display: block; }
   text-transform: uppercase;
 }
 .footer-partner img {
-  width: auto;
-  height: 14px;
+  width: 72px;
+  height: 18px;
   object-fit: contain;
-  opacity: 0.72;
-  filter: invert(1) grayscale(1);
+  object-position: left center;
+  opacity: 0.86;
 }
 .footer-links {
   justify-self: end;

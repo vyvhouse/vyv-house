@@ -20,7 +20,7 @@ export function HousePrinciples({ lang }: { lang: Language }) {
         <ol className="service-grid">
           {principles.map((principle, index) => (
             <li key={principle.text}>
-              <principle.Icon className="service-icon" strokeWidth={1.5} />
+              <principle.Icon className="service-icon" strokeWidth={1.5} color="#6f6759" />
               <span className="principle-index">{String(index + 1).padStart(2, "0")}</span>
               <p className="principle-title">{principle.text}</p>
               {lang === "ko" ? <p>{principle.ko}</p> : null}

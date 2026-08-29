@@ -43,7 +43,7 @@ export function Story({ lang }: { lang: Language }) {
                 <figure>
                   <Image src={step.image} alt={step.alt} fill sizes="(max-width: 700px) calc(100vw - 40px), 33vw" />
                 </figure>
-                <step.Icon className="service-icon" strokeWidth={1.5} />
+                <step.Icon className="service-icon" strokeWidth={1.5} color="#6f6759" />
                 <h3>
                   {step.number} / {step.title}
                 </h3>

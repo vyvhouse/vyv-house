@@ -281,6 +281,7 @@ img { max-width: 100%; display: block; }
   color: var(--color-chalk);
 }
 .dot-map circle { fill: currentColor; }
+.dot-map-seoul { fill: var(--color-pulse-green); }
 
 /* Proof */
 .proof-strip {
@@ -457,6 +458,7 @@ img { max-width: 100%; display: block; }
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center 42%;
   filter: saturate(0.7) contrast(1.04);
 }
 .film-caption {

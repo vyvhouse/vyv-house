@@ -463,7 +463,6 @@ img { display: block; max-width: 100%; }
   letter-spacing: -0.02em;
   margin-top: 12px;
 }
-.cursor-heading p em { font-style: normal; color: var(--color-chalk); }
 .living-system[lang="ko"] .cursor-heading h1,
 .living-system[lang="ko"] .cursor-heading p {
   letter-spacing: -0.04em;

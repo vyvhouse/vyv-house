@@ -25,9 +25,7 @@ export function Hero({ residentCount, lang }: { residentCount: number; lang: Lan
             {proof.open}
           </span>
           <h1>{hero.title}</h1>
-          <p>
-            <em>{hero.subtitle}</em>
-          </p>
+          <p>{hero.subtitle}</p>
         </div>
         <div className="hero-intro">
           <p>{hero.body}</p>

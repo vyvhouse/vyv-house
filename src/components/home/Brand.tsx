@@ -2,24 +2,54 @@ import type { ReactNode } from "react";
 
 export function Wordmark() {
   return (
-    <span className="wordmark" aria-label="VYV House">
-      <span className="wordmark-vyv">vyv</span>
-      <span className="wordmark-dot">.</span>
-      <span className="wordmark-house">house</span>
+    <span className="hyper-wordmark" aria-label="Hyperstudio / VYV House">
+      <span>vyv</span>
+      <span className="hyper-wordmark-gold mx-0.5">.</span>
+      <span className="hyper-wordmark-dim">house</span>
     </span>
   );
 }
 
-export function SectionLabel({ children, index }: { children: ReactNode; index: string }) {
+export function SectionDivider() {
+  return <hr className="hyper-divider" aria-hidden="true" />;
+}
+
+export function SectionLabel({
+  index,
+  children,
+}: {
+  index: string;
+  children: ReactNode;
+}) {
   return (
-    <div className="system-label">
-      <span>{index}</span>
-      <span>{children}</span>
+    <div className="hyper-meta-label">
+      <span className="text-[#6f6759] font-mono">{index}</span>
+      <span className="text-[#9c9c9c] tracking-widest">{children}</span>
     </div>
   );
 }
 
-export function XIcon({ size = 13 }: { size?: number }) {
+export function CompassMark({ size = 18, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#6f6759"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+    </svg>
+  );
+}
+
+export function XIcon({ size = 14 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />

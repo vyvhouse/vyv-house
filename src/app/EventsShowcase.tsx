@@ -12,21 +12,23 @@ export function EventsShowcase({ eventsSlot, lang, mode }: Props) {
   const isUpcoming = mode === "upcoming";
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
-      <div>
-        <div className="editorial-kicker editorial-kicker-pink signal-kicker-pink mb-5">{copy.label}</div>
-        <h2 className="font-display text-4xl tracking-[-0.03em] md:text-6xl">
-          {isUpcoming ? copy.next : copy.done}{" "}
-          <span className={isUpcoming ? "highlight-block-pink signal-highlight-pink" : "highlight-block-green"}>
-            {isUpcoming ? copy.nextHighlight : copy.doneHighlight}
-          </span>
-        </h2>
-        <p className="mt-5 max-w-xl text-sm leading-6 text-white/65 md:text-base">
+    <div className="flex flex-col gap-10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <h2 className="text-heading-lg-400">
+            {isUpcoming ? (
+              lang === "ko" ? "예정된 이벤트" : "Upcoming events"
+            ) : (
+              lang === "ko" ? "지난 이벤트" : "Past gatherings"
+            )}
+          </h2>
+        </div>
+        <p className="text-body-400 max-w-md">
           {isUpcoming ? copy.upcomingBody : copy.pastBody}
         </p>
       </div>
 
-      <div className="events-canvas">{eventsSlot}</div>
+      <div className="events-canvas w-full">{eventsSlot}</div>
     </div>
   );
 }

@@ -154,10 +154,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   backdrop-filter: blur(12px);
 }
 .nav-shell {
-  width: min(100%, var(--page-max-width));
+  width: min(100% - var(--gutter) * 2, var(--page-max-width));
   margin-inline: auto;
   height: 68px;
-  padding: 0 var(--gutter);
   display: flex;
   align-items: center;
   gap: 40px;
@@ -241,9 +240,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* ——— Proof strip ——— */
 .proof-strip { margin-top: clamp(64px, 8vw, 110px); border-block: 1px solid var(--color-graphite); }
 .proof-shell {
-  width: min(100%, var(--page-max-width));
+  width: min(100% - var(--gutter) * 2, var(--page-max-width));
   margin-inline: auto;
-  padding: 0 var(--gutter);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 }
@@ -305,7 +303,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* ——— Method (story) ——— */
 .method-grid {
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -433,7 +431,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .resident-toolbar > span { font-family: var(--font-input); font-size: 11px; letter-spacing: -.022em; text-transform: uppercase; color: var(--color-smoke); }
 .resident-list {
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -486,7 +484,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* ——— Guestbook ——— */
 .log-grid {
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -514,7 +512,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .quote-mark { color: var(--color-iron); }
 
 /* ——— Protocol ——— */
-.protocol-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-graphite); }
+.protocol-list { list-style: none; margin: 0 auto; padding: 0; border-top: 1px solid var(--color-graphite); }
 .protocol-list li {
   padding: 30px 4px;
   display: grid;
@@ -654,10 +652,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .album-page { min-height: 100vh; overflow: clip; background: var(--color-obsidian); color: var(--color-chalk); }
 .album-nav { border-bottom: 1px solid var(--color-graphite); }
 .album-nav-shell {
-  width: min(100%, var(--page-max-width));
+  width: min(100% - var(--gutter) * 2, var(--page-max-width));
   margin-inline: auto;
   height: 68px;
-  padding: 0 var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;

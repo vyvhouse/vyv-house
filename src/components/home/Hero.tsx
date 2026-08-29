@@ -1,50 +1,69 @@
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
-import { siteCopy, type Language } from "@/lib/i18n";
 import Link from "next/link";
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { siteCopy, type Language } from "@/lib/i18n";
+import { WorldDotMap } from "./WorldDotMap";
 
 export function Hero({ residentCount, lang }: { residentCount: number; lang: Language }) {
-  const { hero, proof } = siteCopy[lang];
+  const { hero } = siteCopy[lang];
+
   return (
-    <>
-      <section className="hero-system">
-        <video
-          className="hero-film"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/photos/house-dinner.webp"
-          aria-hidden="true"
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
-        <div className="hero-film-wash" />
-        <div className="cursor-heading">
-          <span>{hero.label}</span>
-          <h1>{hero.title}</h1>
-          <p><em>{hero.subtitle}</em></p>
+    <section className="hero">
+      <div className="hero-shell shell">
+        <p className="badge">
+          <i aria-hidden="true" />
+          {residentCount} {hero.online}
+        </p>
+        <h1>
+          {hero.title} <span>{hero.subtitle}</span>
+        </h1>
+        <p className="hero-sub">{hero.body}</p>
+        <div className="hero-actions">
+          <a className="pill" href="#contact">
+            {lang === "ko" ? "함께하기" : "Join the house"}
+            <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
+          </a>
+          <Link className="ghost" href={lang === "ko" ? "/album?lang=ko" : "/album"}>
+            {hero.cta}
+          </Link>
         </div>
-        <div className="hero-foot">
-          <div className="hero-intro">
-            <p>{hero.body}</p>
-            <div className="hero-actions">
-              <a href="#contact" className="hero-primary">{lang === "ko" ? "함께하기" : "Join the house"} <ArrowUpRight size={15} /></a>
-              <Link href={lang === "ko" ? "/album?lang=ko" : "/album"} className="hero-secondary">{hero.cta}</Link>
-            </div>
+        <p className="hero-place meta">
+          <MapPin size={14} strokeWidth={1.5} className="icon-mark" aria-hidden="true" />
+          {hero.location}
+        </p>
+      </div>
+      <WorldDotMap label={lang === "ko" ? "서울" : "Seoul"} />
+    </section>
+  );
+}
+
+export function IndexStrip({ residentCount, lang }: { residentCount: number; lang: Language }) {
+  const { proof } = siteCopy[lang];
+  const cells = [
+    { label: proof.format, value: proof.residency },
+    { label: proof.residents, value: `${residentCount} ${proof.people}` },
+    { label: proof.location, value: proof.city },
+    { label: proof.status, value: proof.open, live: true },
+  ];
+
+  return (
+    <section className="index-strip" aria-label={lang === "ko" ? "하우스 요약" : "House summary"}>
+      <div className="frame shell">
+        {cells.map((cell, index) => (
+          <div className="index-cell" key={cell.label}>
+            <span className="meta">
+              {String(index + 1).padStart(2, "0")} / {cell.label}
+            </span>
+            {cell.live ? (
+              <strong className="online">
+                <i aria-hidden="true" />
+                {cell.value}
+              </strong>
+            ) : (
+              <strong>{cell.value}</strong>
+            )}
           </div>
-          <div className="hero-meta">
-            <span><MapPin size={13} /> {hero.location}</span>
-            <span>{residentCount} {hero.online}</span>
-          </div>
-          <a className="hero-scroll" href="#residents" aria-label={lang === "ko" ? "계속 보기" : "Explore the house"}><ArrowDown size={18} /></a>
-        </div>
-      </section>
-      <section className="proof-strip" aria-label="House summary">
-        <div><span>01 / {proof.format}</span><strong>{proof.residency}</strong></div>
-        <div><span>02 / {proof.residents}</span><strong>{residentCount} {proof.people}</strong></div>
-        <div><span>03 / {proof.location}</span><strong>{proof.city}</strong></div>
-        <div><span>04 / {proof.status}</span><strong className="online"><span className="status-dot" /> {proof.open}</strong></div>
-      </section>
-    </>
+        ))}
+      </div>
+    </section>
   );
 }

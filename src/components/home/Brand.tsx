@@ -3,18 +3,40 @@ import type { ReactNode } from "react";
 export function Wordmark() {
   return (
     <span className="wordmark" aria-label="VYV House">
-      <span className="wordmark-vyv">vyv</span>
-      <span className="wordmark-dot">.</span>
-      <span className="wordmark-house">house</span>
+      <span>vyv</span>
+      <span>.house</span>
     </span>
   );
 }
 
-export function SectionLabel({ children, index }: { children: ReactNode; index: string }) {
+/** Hairline-ruled index line that opens every section. */
+export function SectionIndex({ index, children }: { index: string; children: ReactNode }) {
   return (
-    <div className="system-label">
+    <div className="section-index meta">
       <span>{index}</span>
       <span>{children}</span>
+    </div>
+  );
+}
+
+export function SectionHead({
+  kicker,
+  title,
+  lede,
+}: {
+  kicker: string;
+  title: ReactNode;
+  lede: string;
+}) {
+  return (
+    <div className="section-head">
+      <div>
+        <p className="meta">{kicker}</p>
+        <h2 className="section-title" style={{ marginTop: 20 }}>
+          {title}
+        </h2>
+      </div>
+      <p className="section-lede">{lede}</p>
     </div>
   );
 }

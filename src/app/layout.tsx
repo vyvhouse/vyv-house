@@ -1,35 +1,19 @@
 import type { Metadata } from "next";
-import { Gowun_Batang, Hahmlet, IBM_Plex_Mono, Instrument_Serif, Inter } from "next/font/google";
+import { IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
+// Aeonik stand-in: one geometric sans at weight 400 carries the whole system.
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
+  weight: ["400"],
 });
 
+// Input stand-in: meta labels, captions, and fine print.
 const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const gowunBatang = Gowun_Batang({
-  variable: "--font-korean-serif",
-  weight: ["400", "700"],
-  preload: false,
-});
-
-const hahmlet = Hahmlet({
-  variable: "--font-korean-editorial",
-  weight: "variable",
-  preload: false,
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
+  weight: ["400"],
 });
 
 const metaTitle = "VYV House — Live close. Build with focus.";
@@ -79,15 +63,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${ibmPlexMono.variable} ${gowunBatang.variable} ${hahmlet.variable} ${instrumentSerif.variable} antialiased`}
-    >
-      <body
-        className="min-h-screen"
-      >
-        {children}
-      </body>
+    <html lang="en" className={`${inter.variable} ${ibmPlexMono.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,61 +1,116 @@
 import Image from "next/image";
-import { Radio } from "lucide-react";
+import { BookOpen, House, Monitor } from "lucide-react";
+import { SectionHead, SectionIndex } from "./Brand";
 import { siteCopy, type Language } from "@/lib/i18n";
+
+const icons = [House, Monitor, BookOpen];
 
 export function Story({ lang }: { lang: Language }) {
   const copy = siteCopy[lang].story;
-  const steps = lang === "ko"
-    ? [
-        { number: "1.", title: "가까이 살아갑니다", body: "같은 공간과 식탁을 나누며 서로의 작업이 자연스럽게 보이는 거리를 만듭니다.", image: "/photos/house-session.webp", alt: "VYV House에서 함께 시간을 보내는 사람들" },
-        { number: "2.", title: "깊이 몰입합니다", body: "충분히 조용한 시간과 바로 옆에서 얻는 피드백으로 프로젝트를 앞으로 움직입니다.", image: "/photos/house-desk.webp", alt: "VYV House에서 프로젝트에 몰입하는 작업 공간" },
-        { number: "3.", title: "맥락을 나눕니다", body: "함께 발견한 것과 실패한 것까지 나누며 개인보다 더 똑똑한 공간을 만듭니다.", image: "/photos/house-studio.webp", alt: "VYV House에서 작업의 맥락을 나누는 빌더들" },
-      ]
-    : [
-        { number: "1.", title: "Live close", body: "Share a home and a table, creating the kind of proximity where good work is easy to see.", image: "/photos/house-session.webp", alt: "People spending time together at VYV House" },
-        { number: "2.", title: "Build with focus", body: "Move projects forward with enough quiet to concentrate and useful feedback close at hand.", image: "/photos/house-desk.webp", alt: "A focused workspace at VYV House" },
-        { number: "3.", title: "Share context", body: "Pass along discoveries and failed attempts, making the room smarter than any one person.", image: "/photos/house-studio.webp", alt: "Builders sharing context at VYV House" },
-      ];
+  const steps =
+    lang === "ko"
+      ? [
+          {
+            title: "가까이 살아갑니다",
+            body: "같은 공간과 식탁을 나누며 서로의 작업이 자연스럽게 보이는 거리를 만듭니다.",
+            image: "/photos/house-session.webp",
+            alt: "VYV House에서 함께 시간을 보내는 사람들",
+          },
+          {
+            title: "깊이 몰입합니다",
+            body: "충분히 조용한 시간과 바로 옆에서 얻는 피드백으로 프로젝트를 앞으로 움직입니다.",
+            image: "/photos/house-desk.webp",
+            alt: "VYV House에서 프로젝트에 몰입하는 작업 공간",
+          },
+          {
+            title: "맥락을 나눕니다",
+            body: "함께 발견한 것과 실패한 것까지 나누며 개인보다 더 똑똑한 공간을 만듭니다.",
+            image: "/photos/house-studio.webp",
+            alt: "VYV House에서 작업의 맥락을 나누는 빌더들",
+          },
+        ]
+      : [
+          {
+            title: "Live close",
+            body: "Share a home and a table, creating the kind of proximity where good work is easy to see.",
+            image: "/photos/house-session.webp",
+            alt: "People spending time together at VYV House",
+          },
+          {
+            title: "Build with focus",
+            body: "Move projects forward with enough quiet to concentrate and useful feedback close at hand.",
+            image: "/photos/house-desk.webp",
+            alt: "A focused workspace at VYV House",
+          },
+          {
+            title: "Share context",
+            body: "Pass along discoveries and failed attempts, making the room smarter than any one person.",
+            image: "/photos/house-studio.webp",
+            alt: "Builders sharing context at VYV House",
+          },
+        ];
 
   return (
-    <>
-      <section className="manifesto-section method-section">
-        <div className="method-heading">
-          <p className="method-kicker">{lang === "ko" ? "우리의 방식" : "OUR METHOD"}</p>
-          <h2>{lang === "ko" ? "VYV House의 방식" : "How VYV works"}</h2>
-          <p>{copy.p1}</p>
-        </div>
-        <ol className="method-grid">
-          {steps.map((step) => (
-            <li key={step.title}>
-              <figure>
-                <Image src={step.image} alt={step.alt} fill sizes="(max-width: 700px) calc(100vw - 30px), 33vw" />
-              </figure>
-              <h3><span>{step.number}</span> {step.title}</h3>
-              <p>{step.body}</p>
-            </li>
-          ))}
+    <section className="band" aria-label={lang === "ko" ? "VYV House의 방식" : "How VYV works"}>
+      <div className="shell">
+        <SectionIndex index="00">{lang === "ko" ? "방식 / 하우스 운영" : "METHOD / HOW IT RUNS"}</SectionIndex>
+        <SectionHead
+          kicker={lang === "ko" ? "우리의 방식" : "OUR METHOD"}
+          title={lang === "ko" ? "VYV House의 방식" : "How VYV works"}
+          lede={copy.p1}
+        />
+        <ol className="frame method-frame">
+          {steps.map((step, index) => {
+            const Icon = icons[index];
+            return (
+              <li className="method-cell" key={step.title}>
+                <header>
+                  <Icon size={32} strokeWidth={1.5} className="icon-mark" aria-hidden="true" />
+                  <span className="meta">{String(index + 1).padStart(2, "0")}</span>
+                </header>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+                <figure>
+                  <Image
+                    src={step.image}
+                    alt={step.alt}
+                    fill
+                    sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1080px) 50vw, 400px"
+                  />
+                </figure>
+              </li>
+            );
+          })}
         </ol>
-      </section>
-      <section className="belief-section">
-        <p className="belief-quote">
-          {lang === "en" ? <>“A house should make<br />good work <em>easier.</em>”</> : <>“집은 좋은 작업을<br /><em>더 쉽게</em> 만들어야 합니다.”</>}
-        </p>
-        <div className="belief-note">
-          <span>{lang === "ko" ? "우리가 믿는 것" : "WHAT WE BELIEVE"}</span>
+      </div>
+    </section>
+  );
+}
+
+export function Manifesto({ lang }: { lang: Language }) {
+  const copy = siteCopy[lang].story;
+
+  return (
+    <section className="band" aria-label={lang === "ko" ? "우리가 믿는 것" : "What we believe"}>
+      <div className="shell">
+        <div className="manifesto">
+          <p className="meta">{lang === "ko" ? "우리가 믿는 것" : "WHAT WE BELIEVE"}</p>
+          <h2>{copy.headline}</h2>
           <p>{copy.p2}</p>
+          <a className="ghost" href="#protocol">
+            {lang === "ko" ? "생활 원칙 보기" : "Read the protocol"}
+          </a>
         </div>
-      </section>
-      <section className="house-signal" aria-label="Life at VYV House">
-        <div className="signal-media">
-          <div className="signal-collage">
-            <figure className="collage-main"><Image src="/photos/house-table.webp" alt="Friends gathered around the long table at VYV House" fill loading="eager" sizes="(max-width: 1000px) calc(100vw - 24px), 65vw" /></figure>
-            <figure className="collage-top"><Image src="/photos/house-workstation.webp" alt="A workstation running projects at VYV House" fill loading="eager" sizes="(max-width: 700px) 0px, (max-width: 1000px) 24vw, 16vw" /></figure>
-            <figure className="collage-bottom"><Image src="/photos/house-demo-group.webp" alt="Builders together after a demo at VYV House" fill loading="eager" sizes="(max-width: 700px) 0px, (max-width: 1000px) 30vw, 19vw" /></figure>
-          </div>
-          <div className="image-stamp">CAPTURE_001 / HOUSE IN MOTION</div>
-        </div>
-        <div className="signal-note"><Radio size={18} /><p>{copy.signal[0]}<br />{copy.signal[1]}<br /><span>{copy.signal[2]}</span></p><small>{copy.signalBody}</small></div>
-      </section>
-    </>
+        <figure className="film">
+          <video autoPlay muted loop playsInline poster="/photos/house-dinner.webp" aria-hidden="true">
+            <source src="/hero-video.mp4" type="video/mp4" />
+          </video>
+          <figcaption className="meta">
+            <span>{lang === "ko" ? "기록 001 / 움직이는 하우스" : "CAPTURE 001 / HOUSE IN MOTION"}</span>
+            <span>{copy.signal.join(" ")}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   );
 }

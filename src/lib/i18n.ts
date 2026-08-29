@@ -2,7 +2,29 @@ export type Language = "en" | "ko";
 
 export const siteCopy = {
   en: {
-    nav: { residents: "Residents", protocol: "Protocol", events: "Events", guestbook: "Guestbook", contact: "Contact", meet: "Meet the house" },
+    nav: { residents: "Residents", protocol: "Protocol", events: "Events", guestbook: "Notes", contact: "Contact", meet: "Album", home: "Home" },
+    marks: {
+      vyv: "VYV",
+      house: "HOUSE",
+      about: "ABOUT",
+      method: "METHOD",
+      people: "PEOPLE",
+      notes: "NOTES",
+      protocol: "PROTOCOL",
+      events: "EVENTS",
+      hello: "HELLO",
+      album: "ALBUM",
+    },
+    captions: {
+      motion: "The house, in motion.",
+      table: "The long table — meals and demos share the same surface.",
+      fireplace: "Evening gathering by the fireplace.",
+      desk: "A desk held for deep work.",
+      studio: "The studio, mid-afternoon.",
+      session: "Live close. Share a home and a table.",
+      workstation: "Build with focus. Quiet enough to concentrate.",
+      demo: "Share context. The room gets smarter than any one person.",
+    },
     hero: {
       label: "VYV HOUSE", title: "Live close.", subtitle: "Build with focus.", description: "A builder residency in Seoul.",
       online: "residents online", headline: "Build alongside people who care about the work.", body: "Shared meals, direct feedback, deep focus, and enough room for ambitious ideas to become real.", location: "Seoul, South Korea", cta: "View the album",
@@ -30,7 +52,29 @@ export const siteCopy = {
     contact: { label: "NEW SESSION?", headline: "Build from here.", body: "Applications, collaborations, visits, and dinner conversations all start with context.", location: "Seoul / exact location shared privately", listed: "Residents listed publicly", visits: "Visits open by context", footer: "A living system for people who build." },
   },
   ko: {
-    nav: { residents: "거주자", protocol: "생활 원칙", events: "이벤트", guestbook: "방명록", contact: "연락하기", meet: "하우스 둘러보기" },
+    nav: { residents: "사람들", protocol: "원칙", events: "이벤트", guestbook: "기록", contact: "연락", meet: "앨범", home: "홈" },
+    marks: {
+      vyv: "VYV",
+      house: "하우스",
+      about: "소개",
+      method: "방식",
+      people: "사람들",
+      notes: "기록",
+      protocol: "원칙",
+      events: "이벤트",
+      hello: "연락",
+      album: "앨범",
+    },
+    captions: {
+      motion: "움직이는 집.",
+      table: "긴 식탁 — 식사와 데모가 같은 면을 나눕니다.",
+      fireplace: "벽난로 앞의 저녁.",
+      desk: "몰입을 위해 남겨 둔 책상.",
+      studio: "오후, 스튜디오.",
+      session: "가까이 살아갑니다. 집과 식탁을 나눕니다.",
+      workstation: "깊이 몰입합니다. 집중할 만큼 고요합니다.",
+      demo: "맥락을 나눕니다. 공간이 개인보다 더 똑똑해집니다.",
+    },
     hero: {
       label: "VYV HOUSE", title: "가까이 살고.", subtitle: "깊이 몰입합니다.", description: "서울의 빌더 레지던시.",
       online: "명이 함께하는 중", headline: "좋은 작업을 진심으로 대하는 사람들과 함께 만드세요.", body: "함께 식사하고, 솔직히 피드백하고, 깊이 몰입하며, 큰 아이디어가 현실이 될 충분한 공간을 나눕니다.", location: "대한민국 서울", cta: "앨범 보기",

@@ -1,4 +1,5 @@
-import type { Language } from "@/lib/i18n";
+import { siteCopy, type Language } from "@/lib/i18n";
+import { DisplayWord } from "./Photo";
 
 const principles = [
   {
@@ -24,23 +25,20 @@ const principles = [
 ] as const;
 
 export function HousePrinciples({ lang }: { lang: Language }) {
+  const marks = siteCopy[lang].marks;
+
   return (
-    <section className="house-principles" aria-label="VYV House principles">
-      <div className="house-principles-shell">
-        <header className="house-principles-head">
-          <span>HOUSE_PROTOCOL</span>
-          <span>05 DEFAULTS</span>
-        </header>
-        <ol>
-          {principles.map((principle, index) => (
-            <li key={principle.text}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <p>{principle.text}</p>
-              {lang === "ko" ? <small>{principle.ko}</small> : null}
-            </li>
-          ))}
-        </ol>
-      </div>
+    <section className="surface-rust" aria-label={marks.protocol}>
+      <DisplayWord>{marks.protocol}</DisplayWord>
+      <ol className="rule-list band">
+        {principles.map((principle, index) => (
+          <li key={principle.text}>
+            <h3>
+              {String(index + 1).padStart(2, "0")} {lang === "ko" ? principle.ko : principle.text}
+            </h3>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

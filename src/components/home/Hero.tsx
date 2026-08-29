@@ -1,50 +1,41 @@
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { siteCopy, type Language } from "@/lib/i18n";
-import Link from "next/link";
+import { DisplayWord, Photo } from "./Photo";
 
 export function Hero({ residentCount, lang }: { residentCount: number; lang: Language }) {
-  const { hero, proof } = siteCopy[lang];
+  const { hero, captions, marks, proof } = siteCopy[lang];
+
   return (
-    <>
-      <section className="hero-system">
-        <video
-          className="hero-film"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/photos/house-dinner.webp"
-          aria-hidden="true"
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
-        <div className="hero-film-wash" />
-        <div className="cursor-heading">
-          <span>{hero.label}</span>
-          <h1>{hero.title}</h1>
-          <p><em>{hero.subtitle}</em></p>
-        </div>
-        <div className="hero-foot">
-          <div className="hero-intro">
-            <p>{hero.body}</p>
-            <div className="hero-actions">
-              <a href="#contact" className="hero-primary">{lang === "ko" ? "함께하기" : "Join the house"} <ArrowUpRight size={15} /></a>
-              <Link href={lang === "ko" ? "/album?lang=ko" : "/album"} className="hero-secondary">{hero.cta}</Link>
-            </div>
-          </div>
-          <div className="hero-meta">
-            <span><MapPin size={13} /> {hero.location}</span>
-            <span>{residentCount} {hero.online}</span>
-          </div>
-          <a className="hero-scroll" href="#residents" aria-label={lang === "ko" ? "계속 보기" : "Explore the house"}><ArrowDown size={18} /></a>
-        </div>
-      </section>
-      <section className="proof-strip" aria-label="House summary">
-        <div><span>01 / {proof.format}</span><strong>{proof.residency}</strong></div>
-        <div><span>02 / {proof.residents}</span><strong>{residentCount} {proof.people}</strong></div>
-        <div><span>03 / {proof.location}</span><strong>{proof.city}</strong></div>
-        <div><span>04 / {proof.status}</span><strong className="online"><span className="status-dot" /> {proof.open}</strong></div>
-      </section>
-    </>
+    <section className="surface-bone" aria-label={hero.label}>
+      <div className="image-row image-row-3 image-row-hero">
+        <Photo
+          src="/photos/house-dinner.webp"
+          alt={lang === "ko" ? "VYV House에서 늦은 저녁을 나누는 사람들" : "Residents sharing a late dinner at VYV House"}
+          caption={captions.motion}
+          videoSrc="/hero-video.mp4"
+          priority
+          sizes="(max-width: 700px) 100vw, 33vw"
+        />
+        <Photo
+          src="/photos/house-table.webp"
+          alt={lang === "ko" ? "VYV House의 긴 식탁" : "The long table at VYV House"}
+          caption={captions.table}
+          priority
+          sizes="(max-width: 700px) 100vw, 33vw"
+        />
+        <Photo
+          src="/photos/house-fireplace.webp"
+          alt={lang === "ko" ? "벽난로 앞에 모인 사람들" : "Residents sitting together by the fireplace"}
+          caption={captions.fireplace}
+          priority
+          sizes="(max-width: 700px) 100vw, 33vw"
+        />
+      </div>
+      <DisplayWord>{marks.vyv}</DisplayWord>
+      <div className="band">
+        <p className="intro">
+          {hero.headline} {hero.body} {hero.location}. {residentCount} {hero.online}. {proof.residency}.
+        </p>
+      </div>
+    </section>
   );
 }

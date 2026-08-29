@@ -57,10 +57,7 @@ export default async function AlbumPage({ searchParams }: { searchParams: Promis
           </header>
           <div className="grid-frames grid-3">
             {photos.map((photo, index) => (
-              <figure
-                className={photo.width / photo.height > 1.25 ? "album-figure is-landscape" : "album-figure"}
-                key={photo.id}
-              >
+              <figure className="album-figure" key={photo.id}>
                 <a
                   className="frame"
                   href={photo.src}
@@ -68,10 +65,12 @@ export default async function AlbumPage({ searchParams }: { searchParams: Promis
                   rel="noreferrer"
                   aria-label={`${copy.open}, ${dateFormatters[lang].format(new Date(photo.capturedAt))}`}
                 >
+                  {/* Rendered at its intrinsic ratio — the archive is uncropped. */}
                   <Image
                     src={photo.src}
                     alt=""
-                    fill
+                    width={photo.width}
+                    height={photo.height}
                     sizes="(max-width: 700px) 50vw, 33vw"
                     loading={groupIndex === 0 && index < 3 ? "eager" : "lazy"}
                   />

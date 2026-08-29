@@ -342,9 +342,8 @@ figcaption > span + span { margin-top: var(--spacing-10); }
 }
 .album-month > header h2 { font-size: var(--text-body-sm); font-weight: var(--font-weight-regular); line-height: var(--leading-body-sm); }
 .album-month > header span { font-size: var(--text-caption); line-height: var(--leading-caption); }
-.album-month > header + .grid-frames { margin-top: var(--spacing-20); gap: var(--spacing-20) var(--spacing-12); }
-.album-figure .frame { aspect-ratio: 3 / 4; }
-.album-figure.is-landscape .frame { aspect-ratio: 4 / 3; }
+.album-month > header + .grid-frames { margin-top: var(--spacing-20); align-items: start; gap: var(--spacing-20) var(--spacing-12); }
+.album-figure .frame img { height: auto; }
 .album-figure figcaption { display: flex; justify-content: space-between; gap: var(--spacing-10); }
 .album-figure figcaption > span + span { margin-top: 0; }
 

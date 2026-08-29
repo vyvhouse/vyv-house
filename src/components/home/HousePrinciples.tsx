@@ -25,22 +25,19 @@ const principles = [
 
 export function HousePrinciples({ lang }: { lang: Language }) {
   return (
-    <section className="house-principles" aria-label="VYV House principles">
-      <div className="house-principles-shell">
-        <header className="house-principles-head">
-          <span>HOUSE_PROTOCOL</span>
-          <span>05 DEFAULTS</span>
-        </header>
-        <ol>
-          {principles.map((principle, index) => (
-            <li key={principle.text}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <p>{principle.text}</p>
-              {lang === "ko" ? <small>{principle.ko}</small> : null}
-            </li>
-          ))}
-        </ol>
+    <section className="rust-band" aria-label="VYV House principles">
+      <div className="marker">
+        <h2 className="display-word">RULES</h2>
       </div>
+      <ol className="rule-list">
+        {principles.map((principle, index) => (
+          <li key={principle.text}>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{principle.text}</h3>
+            {lang === "ko" ? <p>{principle.ko}</p> : null}
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

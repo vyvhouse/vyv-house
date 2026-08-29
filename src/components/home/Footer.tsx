@@ -1,33 +1,36 @@
-import { ArrowUpRight, House, Mail, MapPin, Users } from "lucide-react";
 import Image from "next/image";
-import { Wordmark } from "./Brand";
 import { siteCopy, type Language } from "@/lib/i18n";
 
 export function ContactAndFooter({ lang }: { lang: Language }) {
   const copy = siteCopy[lang].contact;
+
   return (
-    <>
-      <section id="contact" className="contact-section">
-        <div className="contact-shell">
-          <div className="contact-copy">
-            <div className="contact-title"><span>{copy.label}</span><h2>{copy.headline}</h2></div>
-            <p>{copy.body}</p>
-          </div>
-          <a href="mailto:hello@vyv.house" className="contact-mail"><span>hello@vyv.house</span><ArrowUpRight size={28} /></a>
-          <div className="contact-details"><span><MapPin size={15} /> {copy.location}</span><span><Users size={15} /> {copy.listed}</span><span><House size={15} /> {copy.visits}</span></div>
+    <footer id="contact" className="rust-band">
+      <div className="marker">
+        <h2 className="display-word">HELLO</h2>
+      </div>
+      <div className="intro">
+        <p>{copy.headline}</p>
+        <p>{copy.body}</p>
+        <div className="quiet-links">
+          <a href="mailto:hello@vyv.house">hello@vyv.house</a>
+          <a href="https://github.com/vyvhouse/vyv-house" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
         </div>
-      </section>
-      <footer className="system-footer">
-        <div className="footer-shell">
-          <Wordmark />
-          <div className="footer-partner">
-            <span>Powered by</span>
-            <Image src="/hashed-logo-transparent.png" alt="Hashed" width={1280} height={324} />
-          </div>
-          <p className="footer-tagline">{copy.footer}</p>
-          <div className="footer-links"><a href="https://github.com/vyvhouse/vyv-house" target="_blank" rel="noreferrer">GitHub</a><a href="mailto:hello@vyv.house"><Mail size={14} /> {siteCopy[lang].nav.contact}</a></div>
+      </div>
+      <div className="site-footer" style={{ background: "transparent", paddingTop: 0 }}>
+        <div className="footer-meta">
+          <span>{copy.location}</span>
+          <span>{copy.listed}</span>
+          <span>{copy.visits}</span>
         </div>
-      </footer>
-    </>
+        <div className="footer-partner">
+          <span>Powered by</span>
+          <Image src="/hashed-logo-transparent.png" alt="Hashed" width={1280} height={324} />
+        </div>
+        <p className="footer-copy">{copy.footer}</p>
+      </div>
+    </footer>
   );
 }

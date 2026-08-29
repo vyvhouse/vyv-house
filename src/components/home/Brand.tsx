@@ -32,9 +32,7 @@ export function SectionHead({
     <div className="section-head">
       <div>
         <p className="meta">{kicker}</p>
-        <h2 className="section-title" style={{ marginTop: 20 }}>
-          {title}
-        </h2>
+        <h2 className="section-title">{title}</h2>
       </div>
       <p className="section-lede">{lede}</p>
     </div>

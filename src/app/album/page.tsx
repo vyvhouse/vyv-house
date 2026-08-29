@@ -79,7 +79,7 @@ export default async function AlbumPage({ searchParams }: { searchParams: Promis
         </div>
       </header>
 
-      <section className="band" style={{ borderTop: 0 }}>
+      <section className="band band-flush">
         <div className="shell album-intro">
           <div className="section-index meta">
             <span>{copy.label}</span>

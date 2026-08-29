@@ -16,6 +16,12 @@ const landPath = worldDotGrid
 
 const markX = seoulDotPosition.col * CELL + CELL / 2;
 const markY = seoulDotPosition.row * CELL + CELL / 2;
+const TICK_REACH = 15;
+
+// Offset in the map's own coordinate space, so the label clears the compass
+// tick at every width instead of only at one.
+const labelLeft = ((markX + TICK_REACH + 6) / WIDTH) * 100;
+const labelTop = (markY / HEIGHT) * 100;
 
 export function WorldDotMap({ label }: { label: string }) {
   return (
@@ -26,13 +32,13 @@ export function WorldDotMap({ label }: { label: string }) {
           <circle cx={markX} cy={markY} r={2.4} />
           <circle cx={markX} cy={markY} r={9} />
           <path
-            d={`M${markX} ${markY - 15}v4M${markX} ${markY + 11}v4M${markX - 15} ${markY}h4M${markX + 11} ${markY}h4`}
+            d={`M${markX} ${markY - TICK_REACH}v4M${markX} ${markY + TICK_REACH - 4}v4M${markX - TICK_REACH} ${markY}h4M${markX + TICK_REACH - 4} ${markY}h4`}
           />
         </g>
       </svg>
       <span
         className="dot-map-label meta"
-        style={{ left: `${(markX / WIDTH) * 100}%`, top: `${(markY / HEIGHT) * 100}%` }}
+        style={{ left: `${labelLeft}%`, top: `${labelTop}%` }}
         aria-hidden="true"
       >
         {label}

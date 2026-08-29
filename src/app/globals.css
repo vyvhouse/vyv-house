@@ -152,16 +152,9 @@ video {
   scroll-margin-top: 8px;
 }
 
-.band-carbon {
-  background: var(--color-carbon);
-  --cell-surface: var(--color-carbon);
-}
-
-/* The hairline rule is the page structure: full content width, no decoration. */
-.rule {
-  height: 1px;
-  border: 0;
-  background: var(--color-graphite);
+/* First band under the nav, which already draws the dividing hairline. */
+.band-flush {
+  border-top: 0;
 }
 
 .meta {
@@ -201,6 +194,7 @@ video {
 }
 
 .section-title {
+  margin-top: 20px;
   font-size: clamp(30px, 4.4vw, var(--text-heading-lg));
   font-weight: 400;
   line-height: 1.07;
@@ -306,16 +300,35 @@ video {
   background: var(--color-pulse-green);
 }
 
-/* Bordered frame with 1px interior grid lines drawn by the parent surface. */
+/* Bordered frame whose interior grid lines are drawn per cell, as an overlay
+   nudged 1px past the cell's right and bottom edges. The overlay sits on its
+   own layer so it paints above neighbouring cell backgrounds, and the frame
+   clips the outermost pass so the outer border never doubles. This keeps the
+   hairline grid correct for any number of cells: a partly filled last row
+   simply reads as an empty cell rather than exposing the frame backing. */
 .frame {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  gap: 1px;
+  gap: 0;
+  overflow: hidden;
   border: 1px solid var(--color-graphite);
-  background: var(--color-graphite);
+  background: var(--cell-surface);
 }
 
 .frame > * {
+  position: relative;
   background: var(--cell-surface);
+}
+
+.frame > *::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 -1px -1px 0;
+  border-right: 1px solid var(--color-graphite);
+  border-bottom: 1px solid var(--color-graphite);
+  pointer-events: none;
 }
 
 .icon-mark {
@@ -507,10 +520,10 @@ video {
 
 .dot-map-label {
   position: absolute;
-  transform: translate(16px, -50%);
+  transform: translateY(-50%);
   white-space: nowrap;
   color: var(--color-smoke);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: -0.037em;
 }
 
@@ -588,14 +601,17 @@ video {
 
 .method-cell p {
   margin-top: 12px;
+  margin-bottom: 32px;
   color: var(--color-smoke);
   font-size: 14px;
   line-height: 1.55;
 }
 
+/* Pushed to the bottom of the cell so images align across the row no matter
+   how many lines the copy above them takes. */
 .method-cell figure {
   position: relative;
-  margin-top: 32px;
+  margin-top: auto;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border: 1px solid var(--color-graphite);
@@ -604,12 +620,12 @@ video {
 
 .method-cell img {
   object-fit: cover;
-  filter: grayscale(1) contrast(0.92) brightness(0.86);
+  filter: grayscale(1) contrast(0.92) brightness(0.82);
   transition: filter 0.5s ease;
 }
 
 .method-cell:hover img {
-  filter: grayscale(0.35) contrast(0.98) brightness(0.94);
+  filter: grayscale(1) contrast(0.98) brightness(1);
 }
 
 /* --------------------------------------------------------------------------
@@ -813,9 +829,14 @@ video {
 
 .join-cell p {
   margin-top: 12px;
+  max-width: 44ch;
   color: var(--color-smoke);
   font-size: 14px;
   line-height: 1.55;
+}
+
+.join-cell .ghost {
+  align-self: flex-start;
 }
 
 /* --------------------------------------------------------------------------
@@ -983,7 +1004,7 @@ video {
 }
 
 .event-card:hover img {
-  filter: grayscale(0.2) contrast(0.98) brightness(0.95);
+  filter: grayscale(1) contrast(0.98) brightness(1);
 }
 
 .event-card time {
@@ -1203,10 +1224,12 @@ video {
   background: var(--color-carbon);
 }
 
+/* The archive stays monochrome like the rest of the page and returns the
+   photograph's real colour only under the pointer. */
 .album-grid img {
   width: 100%;
   height: auto;
-  filter: grayscale(0.7) contrast(0.94) brightness(0.9);
+  filter: grayscale(1) contrast(0.95) brightness(0.88);
   transition: filter 0.45s ease;
 }
 
@@ -1271,7 +1294,6 @@ video {
     justify-self: end;
   }
 
-  .method-frame,
   .residents-frame,
   .log-frame,
   .event-frame,
@@ -1281,6 +1303,13 @@ video {
 
   .album-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Widened so seven residents plus the join cell fill three rows exactly. */
+@media (min-width: 1081px) {
+  .residents-frame .join-cell {
+    grid-column: span 2;
   }
 }
 
@@ -1360,6 +1389,12 @@ video {
 
   .dot-map-label {
     display: none;
+  }
+
+  /* The map is only ~400px wide here, so grow the dots to keep them readable. */
+  .dot-map-land {
+    stroke-width: 5;
+    opacity: 0.7;
   }
 }
 

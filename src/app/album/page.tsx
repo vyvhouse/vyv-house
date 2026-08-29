@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Wordmark } from "@/components/home/Brand";
+import { Marker, Wordmark } from "@/components/home/Brand";
 import { albumPhotos } from "@/data/album";
-import type { Language } from "@/lib/i18n";
+import { siteCopy, type Language } from "@/lib/i18n";
 
 export const metadata = {
   title: "House album — VYV House",
@@ -22,70 +21,76 @@ const dateFormatters = {
 export default async function AlbumPage({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
   const { lang: requestedLanguage } = await searchParams;
   const lang: Language = requestedLanguage === "ko" ? "ko" : "en";
+  const copy = siteCopy[lang].album;
   const groups = Map.groupBy(albumPhotos, (photo) => photo.capturedAt.slice(0, 7));
-  const copy = lang === "ko"
-    ? { back: "홈으로", label: "VYV HOUSE / ARCHIVE", title: "하우스 앨범", intro: "함께 살고, 만들고, 나눈 시간들을 촬영일 순서로 기록합니다.", count: `${albumPhotos.length}장의 기록`, open: "크게 보기", closing: "집은 함께 만든 순간들로 기억됩니다.", closingLabel: "VYV HOUSE / SEOUL" }
-    : { back: "Back home", label: "VYV HOUSE / ARCHIVE", title: "House album", intro: "A chronological record of living, building, and sharing a house in Seoul.", count: `${albumPhotos.length} photographs`, open: "Open image", closing: "A house is remembered through the moments made together.", closingLabel: "VYV HOUSE / SEOUL" };
+  const home = lang === "ko" ? "/?lang=ko" : "/";
 
   return (
-    <main className="album-page" lang={lang}>
-      <header className="album-nav">
-        <Link href={lang === "ko" ? "/?lang=ko" : "/"} aria-label={copy.back}><Wordmark /></Link>
-        <Link className="album-back" href={lang === "ko" ? "/?lang=ko" : "/"}><ArrowLeft size={13} /> {copy.back}</Link>
-        <div className="language-switcher" aria-label={lang === "ko" ? "언어 선택" : "Language selection"}>
-          <Link href="/album" className={lang === "en" ? "is-active" : undefined}>EN</Link>
-          <Link href="/album?lang=ko" className={lang === "ko" ? "is-active" : undefined}>KO</Link>
+    <main className="page" lang={lang}>
+      <header className="masthead">
+        <Link href={home} aria-label={copy.back}>
+          <Wordmark />
+        </Link>
+        <nav aria-label={lang === "ko" ? "주요 메뉴" : "Main navigation"}>
+          <Link href={home}>{copy.back}</Link>
+        </nav>
+        <div className="masthead-lang" aria-label={lang === "ko" ? "언어 선택" : "Language selection"}>
+          <Link href="/album" aria-current={lang === "en" ? "page" : undefined}>EN</Link>
+          <Link href="/album?lang=ko" aria-current={lang === "ko" ? "page" : undefined}>KO</Link>
         </div>
       </header>
 
-      <section className="album-intro">
-        <div>
+      <section className="band hero album-intro">
+        <p className="index-line">
           <span>{copy.label}</span>
-          <span>{copy.count}</span>
-        </div>
-        <h1>{copy.title}</h1>
-        <p>{copy.intro}</p>
+          <span>{copy.count(albumPhotos.length)}</span>
+        </p>
+        <p className="lede">{copy.intro}</p>
+        <Marker level={1}>{copy.title}</Marker>
       </section>
 
-      <div className="album-archive">
-        {[...groups.entries()].map(([month, photos], groupIndex) => (
-          <section className="album-month" key={month} aria-labelledby={`month-${month}`}>
-            <header>
-              <span>{String(groupIndex + 1).padStart(2, "0")}</span>
-              <h2 id={`month-${month}`}>{monthFormatters[lang].format(new Date(`${month}-01T00:00:00Z`))}</h2>
-              <span>{photos.length.toString().padStart(2, "0")} IMAGES</span>
-            </header>
-            <div className="album-grid">
-              {photos.map((photo, index) => (
-                <figure className={photo.width / photo.height > 1.25 ? "is-landscape" : undefined} key={photo.id}>
-                  <a href={photo.src} target="_blank" rel="noreferrer" aria-label={`${copy.open}, ${dateFormatters[lang].format(new Date(photo.capturedAt))}`}>
-                    <Image
-                      src={photo.src}
-                      alt=""
-                      width={photo.width}
-                      height={photo.height}
-                      sizes="(max-width: 700px) 45vw, (max-width: 1100px) 50vw, 33vw"
-                      loading={groupIndex === 0 && index < 4 ? "eager" : "lazy"}
-                    />
-                    <ArrowUpRight size={14} />
-                  </a>
-                  <figcaption>
-                    <span>{dateFormatters[lang].format(new Date(photo.capturedAt))}</span>
-                    <span>{photo.id.replace("img_", "FRAME ")}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
+      {[...groups.entries()].map(([month, photos], groupIndex) => (
+        <section className="band album-month" key={month} aria-labelledby={`month-${month}`}>
+          <header>
+            <h2 id={`month-${month}`}>{monthFormatters[lang].format(new Date(`${month}-01T00:00:00Z`))}</h2>
+            <span>{photos.length} {copy.images}</span>
+          </header>
+          <div className="grid-frames grid-3">
+            {photos.map((photo, index) => (
+              <figure
+                className={photo.width / photo.height > 1.25 ? "album-figure is-landscape" : "album-figure"}
+                key={photo.id}
+              >
+                <a
+                  className="frame"
+                  href={photo.src}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${copy.open}, ${dateFormatters[lang].format(new Date(photo.capturedAt))}`}
+                >
+                  <Image
+                    src={photo.src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 700px) 50vw, 33vw"
+                    loading={groupIndex === 0 && index < 3 ? "eager" : "lazy"}
+                  />
+                </a>
+                <figcaption>
+                  <span>{dateFormatters[lang].format(new Date(photo.capturedAt))}</span>
+                  <span>{photo.id.replace("img_", "Frame ")}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
 
-      <section className="album-closing">
-        <div>
-          <span>{copy.closingLabel}</span>
-          <h2>{copy.closing}</h2>
-          <Link href={lang === "ko" ? "/?lang=ko" : "/"}>{copy.back} <ArrowRight size={15} /></Link>
-        </div>
+      <section className="band band-rust" aria-label={copy.closing}>
+        <Marker className="panel-quote">{copy.closing}</Marker>
+        <p className="note panel-note">
+          <Link href={home}>{copy.back}</Link>
+        </p>
       </section>
     </main>
   );

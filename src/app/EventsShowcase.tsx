@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Marker } from "@/components/home/Brand";
 import { siteCopy, type Language } from "@/lib/i18n";
 
 type Props = {
@@ -8,25 +9,30 @@ type Props = {
 };
 
 export function EventsShowcase({ eventsSlot, lang, mode }: Props) {
-  const copy = siteCopy[lang].events;
+  const { events, markers } = siteCopy[lang];
   const isUpcoming = mode === "upcoming";
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
-      <div>
-        <div className="editorial-kicker editorial-kicker-pink signal-kicker-pink mb-5">{copy.label}</div>
-        <h2 className="font-display text-4xl tracking-[-0.03em] md:text-6xl">
-          {isUpcoming ? copy.next : copy.done}{" "}
-          <span className={isUpcoming ? "highlight-block-pink signal-highlight-pink" : "highlight-block-green"}>
-            {isUpcoming ? copy.nextHighlight : copy.doneHighlight}
-          </span>
-        </h2>
-        <p className="mt-5 max-w-xl text-sm leading-6 text-white/65 md:text-base">
-          {isUpcoming ? copy.upcomingBody : copy.pastBody}
-        </p>
-      </div>
+    <section id="events" className="band" aria-labelledby="events-marker">
+      <p className="index-line">
+        <span>{isUpcoming ? events.upcomingLabel : events.pastLabel}</span>
+        <span>{events.rhythmsLabel}</span>
+      </p>
 
-      <div className="events-canvas">{eventsSlot}</div>
-    </div>
+      <ol className="rules rules-pair">
+        {events.rhythms.map(([label, detail]) => (
+          <li key={label}>
+            <h3>{label}</h3>
+            <p>{detail}</p>
+          </li>
+        ))}
+      </ol>
+
+      <p className="note events-body">{isUpcoming ? events.upcomingBody : events.pastBody}</p>
+
+      {eventsSlot}
+
+      <Marker id="events-marker">{markers.events}</Marker>
+    </section>
   );
 }

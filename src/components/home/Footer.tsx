@@ -1,31 +1,49 @@
-import { ArrowUpRight, House, Mail, MapPin, Users } from "lucide-react";
 import Image from "next/image";
-import { Wordmark } from "./Brand";
+import Link from "next/link";
+import { Marker, Wordmark } from "./Brand";
 import { siteCopy, type Language } from "@/lib/i18n";
 
 export function ContactAndFooter({ lang }: { lang: Language }) {
-  const copy = siteCopy[lang].contact;
+  const { contact, markers, nav } = siteCopy[lang];
+  const suffix = lang === "ko" ? "?lang=ko" : "";
+
   return (
     <>
-      <section id="contact" className="contact-section">
-        <div className="contact-shell">
-          <div className="contact-copy">
-            <div className="contact-title"><span>{copy.label}</span><h2>{copy.headline}</h2></div>
-            <p>{copy.body}</p>
-          </div>
-          <a href="mailto:hello@vyv.house" className="contact-mail"><span>hello@vyv.house</span><ArrowUpRight size={28} /></a>
-          <div className="contact-details"><span><MapPin size={15} /> {copy.location}</span><span><Users size={15} /> {copy.listed}</span><span><House size={15} /> {copy.visits}</span></div>
+      <section id="contact" className="band contact" aria-labelledby="contact-marker">
+        <div className="frame contact-frame">
+          <Image src="/album/img_6300.webp" alt={contact.caption} fill sizes="100vw" />
+        </div>
+
+        <Marker id="contact-marker">{markers.contact}</Marker>
+
+        <p className="lede contact-mail">
+          <a href="mailto:hello@vyv.house">hello@vyv.house</a>
+        </p>
+
+        <p className="note contact-body">{contact.body}</p>
+
+        <div className="contact-details">
+          <span>{contact.location}</span>
+          <span>{contact.listed}</span>
+          <span>{contact.visits}</span>
         </div>
       </section>
-      <footer className="system-footer">
+
+      <footer className="footer">
         <div className="footer-shell">
-          <Wordmark />
+          <div>
+            <Wordmark />
+            <p>{contact.footer}</p>
+          </div>
           <div className="footer-partner">
-            <span>Powered by</span>
+            <span>{contact.partner}</span>
             <Image src="/hashed-logo-transparent.png" alt="Hashed" width={1280} height={324} />
           </div>
-          <p className="footer-tagline">{copy.footer}</p>
-          <div className="footer-links"><a href="https://github.com/vyvhouse/vyv-house" target="_blank" rel="noreferrer">GitHub</a><a href="mailto:hello@vyv.house"><Mail size={14} /> {siteCopy[lang].nav.contact}</a></div>
+          <div className="footer-links">
+            <a href="mailto:hello@vyv.house">hello@vyv.house</a>
+            <a href="https://github.com/vyvhouse/vyv-house" target="_blank" rel="noreferrer">GitHub</a>
+            <Link href={`/album${suffix}`}>{nav.album}</Link>
+          </div>
         </div>
       </footer>
     </>

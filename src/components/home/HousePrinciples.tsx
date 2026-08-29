@@ -28,8 +28,8 @@ export function HousePrinciples({ lang }: { lang: Language }) {
     <section className="house-principles" aria-label="VYV House principles">
       <div className="house-principles-shell">
         <header className="house-principles-head">
-          <span>HOUSE_PROTOCOL</span>
-          <span>05 DEFAULTS</span>
+          <span>House Protocol</span>
+          <span>05 Defaults</span>
         </header>
         <ol>
           {principles.map((principle, index) => (

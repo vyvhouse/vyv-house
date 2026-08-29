@@ -38,7 +38,7 @@ export default async function Home({
       <Guestbook entries={guestbookEntries} lang={lang} />
       <Protocol lang={lang} />
       <section id="events" className="system-section events-section">
-        <SectionLabel index="04">RUNTIME / EVENTS</SectionLabel>
+        <SectionLabel index="04">Events</SectionLabel>
         <EventsShowcase
           lang={lang}
           mode={eventMode}

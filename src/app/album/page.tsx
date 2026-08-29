@@ -84,7 +84,9 @@ export default async function AlbumPage({ searchParams }: { searchParams: Promis
         <div>
           <span>{copy.closingLabel}</span>
           <h2>{copy.closing}</h2>
-          <Link href={lang === "ko" ? "/?lang=ko" : "/"}>{copy.back} <ArrowRight size={15} /></Link>
+          <Link href={lang === "ko" ? "/?lang=ko" : "/"}>
+            {copy.back} <ArrowRight size={15} />
+          </Link>
         </div>
       </section>
     </main>

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { siteCopy, type Language } from "@/lib/i18n";
 import Link from "next/link";
 
@@ -7,43 +7,50 @@ export function Hero({ residentCount, lang }: { residentCount: number; lang: Lan
   return (
     <>
       <section className="hero-system">
-        <video
-          className="hero-film"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/photos/house-dinner.webp"
-          aria-hidden="true"
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
-        <div className="hero-film-wash" />
-        <div className="cursor-heading">
-          <span>{hero.label}</span>
-          <h1>{hero.title}</h1>
-          <p><em>{hero.subtitle}</em></p>
+        <div className="hero-inner">
+          <div className="status-badge">
+            <span className="status-dot" aria-hidden="true" />
+            {residentCount} {hero.online} — {hero.location}
+          </div>
+          <h1 className="hero-display">
+            {hero.title}
+            <br />
+            <span>{hero.subtitle}</span>
+          </h1>
+          <p className="hero-sub">{hero.body}</p>
+          <div className="hero-actions">
+            <a href="#contact" className="btn-pill">
+              {lang === "ko" ? "함께하기" : "Join the house"} <ArrowUpRight aria-hidden="true" />
+            </a>
+            <Link href={lang === "ko" ? "/album?lang=ko" : "/album"} className="btn-ghost">
+              {hero.cta}
+            </Link>
+          </div>
         </div>
-        <div className="hero-foot">
-          <div className="hero-intro">
-            <p>{hero.body}</p>
-            <div className="hero-actions">
-              <a href="#contact" className="hero-primary">{lang === "ko" ? "함께하기" : "Join the house"} <ArrowUpRight size={15} /></a>
-              <Link href={lang === "ko" ? "/album?lang=ko" : "/album"} className="hero-secondary">{hero.cta}</Link>
-            </div>
+        <div className="hero-media">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster="/photos/house-dinner.webp"
+            aria-hidden="true"
+          >
+            <source src="/hero-video.mp4" type="video/mp4" />
+          </video>
+          <div className="hero-media-meta">
+            <span className="meta">CAPTURE_001 / HOUSE IN MOTION</span>
+            <span className="meta">SEOUL, KR</span>
           </div>
-          <div className="hero-meta">
-            <span><MapPin size={13} /> {hero.location}</span>
-            <span>{residentCount} {hero.online}</span>
-          </div>
-          <a className="hero-scroll" href="#residents" aria-label={lang === "ko" ? "계속 보기" : "Explore the house"}><ArrowDown size={18} /></a>
         </div>
       </section>
       <section className="proof-strip" aria-label="House summary">
-        <div><span>01 / {proof.format}</span><strong>{proof.residency}</strong></div>
-        <div><span>02 / {proof.residents}</span><strong>{residentCount} {proof.people}</strong></div>
-        <div><span>03 / {proof.location}</span><strong>{proof.city}</strong></div>
-        <div><span>04 / {proof.status}</span><strong className="online"><span className="status-dot" /> {proof.open}</strong></div>
+        <div className="proof-shell">
+          <div><span className="meta">01 / {proof.format}</span><strong>{proof.residency}</strong></div>
+          <div><span className="meta">02 / {proof.residents}</span><strong>{residentCount} {proof.people}</strong></div>
+          <div><span className="meta">03 / {proof.location}</span><strong>{proof.city}</strong></div>
+          <div><span className="meta">04 / {proof.status}</span><strong className="online"><span className="status-dot" /> {proof.open}</strong></div>
+        </div>
       </section>
     </>
   );

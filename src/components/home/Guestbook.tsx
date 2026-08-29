@@ -21,7 +21,7 @@ export function Guestbook({ entries, lang }: { entries: GuestbookEntry[]; lang: 
             <blockquote className={/[가-힣]/.test(entry.note) ? "is-korean" : undefined} lang={/[가-힣]/.test(entry.note) ? "ko" : undefined}>
               <span className="quote-mark" aria-hidden="true">“</span>{entry.note}<span className="quote-mark" aria-hidden="true">”</span>
             </blockquote>
-            <div className="log-foot"><div>{entry.tags?.slice(0, 3).map((tag) => <span key={tag}>#{tag.replaceAll(" ", "-")}</span>)}</div>{entry.githubUrl ? <a href={entry.githubUrl} target="_blank" rel="noreferrer" aria-label={`${entry.name} on GitHub`}><ArrowUpRight size={16} /></a> : null}</div>
+            <div className="log-foot"><div>{entry.tags?.slice(0, 3).map((tag) => <span key={tag}>#{tag.replaceAll(" ", "-")}</span>)}</div>{entry.githubUrl ? <a href={entry.githubUrl} target="_blank" rel="noreferrer" aria-label={`${entry.name} on GitHub`}><ArrowUpRight size={16} strokeWidth={1.5} /></a> : null}</div>
           </li>
         ))}
       </ol>

@@ -30,21 +30,27 @@ export default async function AlbumPage({ searchParams }: { searchParams: Promis
   return (
     <main className="album-page" lang={lang}>
       <header className="album-nav">
-        <Link href={lang === "ko" ? "/?lang=ko" : "/"} aria-label={copy.back}><Wordmark /></Link>
-        <Link className="album-back" href={lang === "ko" ? "/?lang=ko" : "/"}><ArrowLeft size={13} /> {copy.back}</Link>
-        <div className="language-switcher" aria-label={lang === "ko" ? "언어 선택" : "Language selection"}>
-          <Link href="/album" className={lang === "en" ? "is-active" : undefined}>EN</Link>
-          <Link href="/album?lang=ko" className={lang === "ko" ? "is-active" : undefined}>KO</Link>
+        <div className="album-nav-shell">
+          <Link href={lang === "ko" ? "/?lang=ko" : "/"} aria-label={copy.back}><Wordmark /></Link>
+          <div className="album-nav-actions">
+            <Link className="album-back" href={lang === "ko" ? "/?lang=ko" : "/"}><ArrowLeft size={13} strokeWidth={1.5} /> <span>{copy.back}</span></Link>
+            <div className="language-switcher" aria-label={lang === "ko" ? "언어 선택" : "Language selection"}>
+              <Link href="/album" className={lang === "en" ? "is-active" : undefined}>EN</Link>
+              <Link href="/album?lang=ko" className={lang === "ko" ? "is-active" : undefined}>KO</Link>
+            </div>
+          </div>
         </div>
       </header>
 
       <section className="album-intro">
-        <div>
-          <span>{copy.label}</span>
-          <span>{copy.count}</span>
+        <div className="album-intro-shell">
+          <div>
+            <span>{copy.label}</span>
+            <span>{copy.count}</span>
+          </div>
+          <h1>{copy.title}</h1>
+          <p>{copy.intro}</p>
         </div>
-        <h1>{copy.title}</h1>
-        <p>{copy.intro}</p>
       </section>
 
       <div className="album-archive">
@@ -67,7 +73,7 @@ export default async function AlbumPage({ searchParams }: { searchParams: Promis
                       sizes="(max-width: 700px) 45vw, (max-width: 1100px) 50vw, 33vw"
                       loading={groupIndex === 0 && index < 4 ? "eager" : "lazy"}
                     />
-                    <ArrowUpRight size={14} />
+                    <ArrowUpRight size={14} strokeWidth={1.5} />
                   </a>
                   <figcaption>
                     <span>{dateFormatters[lang].format(new Date(photo.capturedAt))}</span>
@@ -84,7 +90,7 @@ export default async function AlbumPage({ searchParams }: { searchParams: Promis
         <div>
           <span>{copy.closingLabel}</span>
           <h2>{copy.closing}</h2>
-          <Link href={lang === "ko" ? "/?lang=ko" : "/"}>{copy.back} <ArrowRight size={15} /></Link>
+          <Link href={lang === "ko" ? "/?lang=ko" : "/"} className="btn-pill">{copy.back} <ArrowRight size={15} strokeWidth={1.5} /></Link>
         </div>
       </section>
     </main>

@@ -367,8 +367,11 @@ figcaption > span + span { margin-top: var(--spacing-10); }
 
 @media (max-width: 700px) {
   :root { --section-gap: 40px; }
-  .masthead { grid-template-columns: auto auto; row-gap: var(--spacing-12); }
-  .masthead nav { grid-column: 1 / -1; justify-self: start; gap: var(--spacing-12); }
+  /* The nav drops to its own row; the wordmark and language pair stay on the first. */
+  .masthead { grid-template-columns: 1fr auto; row-gap: var(--spacing-12); }
+  .masthead > a:first-child { grid-area: 1 / 1; }
+  .masthead-lang { grid-area: 1 / 2; }
+  .masthead nav { grid-area: 2 / 1 / 3 / -1; justify-self: start; gap: var(--spacing-12); }
   .masthead nav a, .masthead-lang a, .footer-links a { display: inline-flex; align-items: center; min-height: 24px; }
   .sheet-3, .sheet-2 { grid-template-columns: 1fr; gap: var(--spacing-20); }
   .sheet > * + * .frame { margin-left: 0; }

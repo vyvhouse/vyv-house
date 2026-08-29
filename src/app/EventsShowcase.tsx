@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { siteCopy, type Language } from "@/lib/i18n";
+import { SectionMarker } from "@/components/home/Brand";
 
 type Props = {
   eventsSlot: ReactNode;
@@ -12,21 +13,37 @@ export function EventsShowcase({ eventsSlot, lang, mode }: Props) {
   const isUpcoming = mode === "upcoming";
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
-      <div>
-        <div className="editorial-kicker editorial-kicker-pink signal-kicker-pink mb-5">{copy.label}</div>
-        <h2 className="font-display text-4xl tracking-[-0.03em] md:text-6xl">
-          {isUpcoming ? copy.next : copy.done}{" "}
-          <span className={isUpcoming ? "highlight-block-pink signal-highlight-pink" : "highlight-block-green"}>
-            {isUpcoming ? copy.nextHighlight : copy.doneHighlight}
-          </span>
-        </h2>
-        <p className="mt-5 max-w-xl text-sm leading-6 text-white/65 md:text-base">
+    <div>
+      <div style={{ padding: "0 20px 40px" }}>
+        <SectionMarker>EVENTS</SectionMarker>
+        <p className="manna-caption" style={{ marginTop: "10px" }}>
+          {isUpcoming
+            ? lang === "ko" ? "예정된 이벤트 · LUMA 캘린더 연동" : "UPCOMING SESSIONS · LUMA SYNC"
+            : lang === "ko" ? "지난 이벤트 · 기록과 아카이브" : "PAST SESSIONS · RUNTIME ARCHIVE"}
+        </p>
+      </div>
+
+      <div
+        style={{
+          padding: "0 20px 40px",
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+          gap: "20px",
+        }}
+      >
+        <p className="manna-intro-paragraph">
+          {isUpcoming
+            ? lang === "ko" ? "다음에는 무엇이 열릴까요." : "What is happening next."
+            : lang === "ko" ? "함께했던 지난 시간들." : "What is already done."}
+        </p>
+        <p style={{ fontSize: "16px", lineHeight: "1.5", maxWidth: "48ch" }}>
           {isUpcoming ? copy.upcomingBody : copy.pastBody}
         </p>
       </div>
 
-      <div className="events-canvas">{eventsSlot}</div>
+      <div style={{ borderTop: "1px solid var(--color-ink)" }}>
+        {eventsSlot}
+      </div>
     </div>
   );
 }

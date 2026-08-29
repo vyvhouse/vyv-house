@@ -1,4 +1,3 @@
-import { ArrowUpRight, CalendarDays } from "lucide-react";
 import type { CalendarEvent } from "@/types/event";
 import { siteCopy, type Language } from "@/lib/i18n";
 
@@ -25,37 +24,83 @@ export function EventGallery({ events, lang, emptyState }: Props) {
 
   if (events.length === 0) {
     return (
-      <div className="event-empty-state">
-        <div className="event-empty-icon"><CalendarDays size={34} aria-hidden="true" /></div>
-        <span>QUEUE_000</span>
-        <h3>{emptyState === "upcoming" ? copy.emptyTitle : lang === "ko" ? "지난 이벤트가 없습니다" : "No past events yet"}</h3>
-        <p>{emptyState === "upcoming" ? copy.emptyBody : lang === "ko" ? "첫 이벤트가 끝나면 이곳에 자동으로 기록됩니다." : "Completed events will be archived here automatically."}</p>
+      <div style={{ padding: "60px 20px", textAlign: "left" }}>
+        <h3 style={{ fontFamily: "var(--font-display-grotesk)", fontSize: "24px", fontWeight: 500, letterSpacing: "-0.02em" }}>
+          {emptyState === "upcoming" ? copy.emptyTitle : lang === "ko" ? "지난 이벤트가 없습니다" : "No past events yet"}
+        </h3>
+        <p style={{ fontSize: "16px", lineHeight: "1.5", marginTop: "12px", maxWidth: "48ch" }}>
+          {emptyState === "upcoming" ? copy.emptyBody : lang === "ko" ? "첫 이벤트가 끝나면 이곳에 자동으로 기록됩니다." : "Completed events will be archived here automatically."}
+        </p>
       </div>
     );
   }
 
   return (
-    <ol className="event-gallery">
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
+        gap: "0",
+      }}
+    >
       {events.map((event, index) => {
         const dateLabel = dateFormatter.format(new Date(event.startAt));
         const hosts = event.hosts.slice(0, 3).join(", ");
 
         return (
-          <li key={event.id} className={index === 0 ? "is-featured" : undefined}>
-            <a href={eventUrl(event.url)} target="_blank" rel="noreferrer" aria-label={`${event.name} — ${dateLabel}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={event.coverUrl} alt="" loading="lazy" decoding="async" />
-              <div className="event-card-wash" aria-hidden="true" />
-              <div className="event-card-top"><span>EVENT_{String(index + 1).padStart(2, "0")}</span><ArrowUpRight size={16} /></div>
-              <div className="event-card-copy">
-                <time dateTime={event.startAt}>{dateLabel}</time>
-                <h3>{event.name}</h3>
-                {hosts ? <p><span>{copy.hostedBy}</span> {hosts}</p> : null}
+          <div
+            key={event.id}
+            style={{
+              borderRight: "1px solid var(--color-ink)",
+              borderBottom: "1px solid var(--color-ink)",
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <a
+              href={eventUrl(event.url)}
+              target="_blank"
+              rel="noreferrer"
+              style={{ display: "block", textDecoration: "none" }}
+            >
+              <div className="manna-image-frame" style={{ height: "260px", border: "none", borderBottom: "1px solid var(--color-ink)" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={event.coverUrl}
+                  alt={event.name}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  loading="lazy"
+                />
+              </div>
+
+              <div style={{ padding: "20px" }}>
+                <span className="manna-caption" style={{ margin: 0, fontWeight: 500 }}>
+                  EVENT_{String(index + 1).padStart(2, "0")} · {dateLabel}
+                </span>
+
+                <h3
+                  style={{
+                    fontFamily: "var(--font-display-grotesk)",
+                    fontSize: "20px",
+                    fontWeight: 500,
+                    letterSpacing: "-0.02em",
+                    marginTop: "12px",
+                    marginBottom: "8px",
+                  }}
+                >
+                  {event.name}
+                </h3>
+
+                {hosts && (
+                  <p style={{ fontSize: "14px", lineHeight: "1.4", color: "var(--color-ink)" }}>
+                    {copy.hostedBy}: {hosts}
+                  </p>
+                )}
               </div>
             </a>
-          </li>
+          </div>
         );
       })}
-    </ol>
+    </div>
   );
 }

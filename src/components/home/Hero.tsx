@@ -1,50 +1,100 @@
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import Image from "next/image";
 import { siteCopy, type Language } from "@/lib/i18n";
-import Link from "next/link";
+import { SectionMarker } from "./Brand";
 
 export function Hero({ residentCount, lang }: { residentCount: number; lang: Language }) {
   const { hero, proof } = siteCopy[lang];
+
   return (
-    <>
-      <section className="hero-system">
-        <video
-          className="hero-film"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/photos/house-dinner.webp"
-          aria-hidden="true"
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
-        <div className="hero-film-wash" />
-        <div className="cursor-heading">
-          <span>{hero.label}</span>
-          <h1>{hero.title}</h1>
-          <p><em>{hero.subtitle}</em></p>
-        </div>
-        <div className="hero-foot">
-          <div className="hero-intro">
-            <p>{hero.body}</p>
-            <div className="hero-actions">
-              <a href="#contact" className="hero-primary">{lang === "ko" ? "함께하기" : "Join the house"} <ArrowUpRight size={15} /></a>
-              <Link href={lang === "ko" ? "/album?lang=ko" : "/album"} className="hero-secondary">{hero.cta}</Link>
-            </div>
+    <section className="manna-section manna-section-bone" style={{ paddingTop: 0 }}>
+      {/* Top 3-column contact sheet row with full height feel */}
+      <div className="manna-image-row-3">
+        <div className="manna-image-col">
+          <div className="manna-image-frame" style={{ height: "clamp(420px, 68vh, 780px)" }}>
+            <Image
+              src="/photos/house-table.webp"
+              alt="Long table at VYV House"
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 33vw"
+            />
           </div>
-          <div className="hero-meta">
-            <span><MapPin size={13} /> {hero.location}</span>
-            <span>{residentCount} {hero.online}</span>
+          <div style={{ padding: "0 20px" }}>
+            <p className="manna-caption">
+              {lang === "ko" ? "01 / 서울의 긴 식탁과 일상의 공간" : "01 / Long table, residency interior, Seoul"}
+            </p>
           </div>
-          <a className="hero-scroll" href="#residents" aria-label={lang === "ko" ? "계속 보기" : "Explore the house"}><ArrowDown size={18} /></a>
         </div>
-      </section>
-      <section className="proof-strip" aria-label="House summary">
-        <div><span>01 / {proof.format}</span><strong>{proof.residency}</strong></div>
-        <div><span>02 / {proof.residents}</span><strong>{residentCount} {proof.people}</strong></div>
-        <div><span>03 / {proof.location}</span><strong>{proof.city}</strong></div>
-        <div><span>04 / {proof.status}</span><strong className="online"><span className="status-dot" /> {proof.open}</strong></div>
-      </section>
-    </>
+
+        <div className="manna-image-col">
+          <div className="manna-image-frame" style={{ height: "clamp(420px, 68vh, 780px)" }}>
+            <Image
+              src="/photos/house-session.webp"
+              alt="Builders in session at VYV House"
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 33vw"
+            />
+          </div>
+          <div style={{ padding: "0 20px" }}>
+            <p className="manna-caption">
+              {lang === "ko" ? "02 / 프로젝트를 앞으로 움직이는 시간" : "02 / Session in progress, evening"}
+            </p>
+          </div>
+        </div>
+
+        <div className="manna-image-col">
+          <div className="manna-image-frame" style={{ height: "clamp(420px, 68vh, 780px)" }}>
+            <Image
+              src="/photos/house-desk.webp"
+              alt="Focused work corner at VYV House"
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 33vw"
+            />
+          </div>
+          <div style={{ padding: "0 20px" }}>
+            <p className="manna-caption">
+              {lang === "ko" ? "03 / 몰입과 실험의 작업실" : "03 / Workstation and quiet studio corner"}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Monumental Display Word Marker at viewport edge */}
+      <div style={{ padding: "60px 20px 20px" }}>
+        <SectionMarker>VYV HOUSE</SectionMarker>
+      </div>
+
+      {/* Editorial Whisper & Shout Layout */}
+      <div
+        style={{
+          padding: "20px 20px 0",
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          gap: "30px",
+          alignItems: "start",
+        }}
+      >
+        <div>
+          <p className="manna-intro-paragraph">
+            {lang === "ko"
+              ? "가까이 살고, 깊이 몰입합니다. 서울에서 좋은 작업을 진심으로 대하는 사람들을 위한 빌더 레지던시."
+              : "Live close. Build with focus. A hacker house and builder residency in Seoul for people who ship in good company."}
+          </p>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+          <p style={{ fontSize: "16px", lineHeight: "1.5", maxWidth: "48ch" }}>
+            {hero.body}
+          </p>
+          <div style={{ marginTop: "12px", display: "flex", flexWrap: "wrap", gap: "20px", fontSize: "14px" }}>
+            <span><strong>{proof.format}:</strong> {proof.residency}</span>
+            <span><strong>{proof.residents}:</strong> {residentCount} {proof.people}</span>
+            <span><strong>{proof.location}:</strong> {proof.city}</span>
+            <span><strong>{proof.status}:</strong> {proof.open}</span>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { ContactAndFooter } from "@/components/home/Footer";
 import { Guestbook } from "@/components/home/Guestbook";
 import { Header } from "@/components/home/Header";
@@ -39,11 +40,23 @@ export default async function Home({
       <Protocol lang={lang} />
       <section id="events" className="system-section events-section">
         <SectionLabel index="04">RUNTIME / EVENTS</SectionLabel>
-        <EventsShowcase
-          lang={lang}
-          mode={eventMode}
-          eventsSlot={<EventGallery events={displayedEvents} lang={lang} emptyState={eventMode} />}
-        />
+        <Suspense
+          fallback={
+            <EventGallery
+              events={displayedEvents}
+              lang={lang}
+              emptyState={eventMode}
+              loading
+            />
+          }
+        >
+          <EventsShowcase
+            lang={lang}
+            defaultMode={eventMode}
+            upcomingEvents={upcomingEvents}
+            pastEvents={pastEvents}
+          />
+        </Suspense>
       </section>
       <ContactAndFooter lang={lang} />
     </main>

@@ -6,13 +6,14 @@ type Props = {
   events: CalendarEvent[];
   lang: Language;
   emptyState: "upcoming" | "past";
+  loading?: boolean;
 };
 
 function eventUrl(url: string) {
   return url.startsWith("http") ? url : `https://luma.com/${url}`;
 }
 
-export function EventGallery({ events, lang, emptyState }: Props) {
+export function EventGallery({ events, lang, emptyState, loading = false }: Props) {
   const copy = siteCopy[lang].events;
   const dateFormatter = new Intl.DateTimeFormat(lang === "ko" ? "ko-KR" : "en-US", {
     timeZone: "Asia/Seoul",
@@ -22,6 +23,21 @@ export function EventGallery({ events, lang, emptyState }: Props) {
     hour: "numeric",
     minute: "2-digit",
   });
+
+  if (loading) {
+    return (
+      <div
+        className="event-gallery event-gallery-loading"
+        role="status"
+        aria-busy="true"
+        aria-label={lang === "ko" ? "이벤트 불러오는 중" : "Loading events"}
+      >
+        <div className="event-skeleton-card is-featured" aria-hidden="true" />
+        <div className="event-skeleton-card" aria-hidden="true" />
+        <div className="event-skeleton-card" aria-hidden="true" />
+      </div>
+    );
+  }
 
   if (events.length === 0) {
     return (

@@ -1063,3 +1063,179 @@ body { background:var(--paper);font-family:var(--font-inter),Arial,sans-serif; }
   .album-closing { min-height:520px;padding:78px 20px;background-position:54% center; }
   .album-closing h2 { margin-top:17px;font-size:clamp(2.8rem,13vw,3.8rem); }
 }
+
+/* URL-synced event timeline tabs, album month filter, and loading/empty states */
+.events-tabs {
+  margin-top:24px;
+  display:inline-flex;
+  padding:3px;
+  gap:2px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--paper-2);
+  font-family:var(--font-mono);
+}
+.events-tabs button {
+  min-height:36px;
+  padding:0 14px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.03em;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease;
+}
+.events-tabs button:hover { color:var(--ink); }
+.events-tabs button.is-active {
+  background:var(--ink);
+  color:#fff;
+}
+.events-tab-count {
+  opacity:.72;
+  font-size:10px;
+}
+
+.event-gallery-loading {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.event-skeleton-card {
+  min-height:260px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:linear-gradient(90deg,#ecece8 0%,#e0e0da 50%,#ecece8 100%);
+  background-size:200% 100%;
+  animation:vyv-shimmer 1.4s ease-in-out infinite;
+}
+.event-skeleton-card.is-featured {
+  grid-column:1 / -1;
+  min-height:320px;
+}
+
+[data-surface="dark"] .events-tabs {
+  border-color:var(--line-dark);
+  background:rgba(255,255,255,.06);
+}
+[data-surface="dark"] .events-tabs button {
+  color:rgba(255,255,255,.72);
+}
+[data-surface="dark"] .events-tabs button:hover { color:#fff; }
+[data-surface="dark"] .events-tabs button.is-active {
+  background:#fff;
+  color:var(--ink);
+}
+[data-surface="dark"] .event-skeleton-card {
+  border-color:var(--line-dark);
+  background:linear-gradient(90deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.12) 50%,rgba(255,255,255,.05) 100%);
+  background-size:200% 100%;
+}
+[data-surface="dark"] .event-empty-state {
+  background:#1a1b1f;
+  border-color:var(--line-dark);
+  color:#f7f7f5;
+}
+[data-surface="dark"] .event-empty-state .event-empty-icon {
+  background:rgba(255,255,255,.08);
+  color:#f7f7f5;
+}
+[data-surface="dark"] .event-empty-state > span,
+[data-surface="dark"] .event-empty-state p {
+  color:rgba(255,255,255,.68);
+}
+[data-surface="dark"] .event-empty-state h3 {
+  color:#fff;
+}
+
+.album-filter-wrap {
+  width:min(100%,1320px);
+  margin-inline:auto;
+  padding-top:clamp(36px,4vw,56px);
+}
+.album-filter-bar {
+  display:inline-flex;
+  flex-wrap:wrap;
+  gap:6px;
+  padding:4px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#fff;
+}
+.album-filter-bar button {
+  min-height:36px;
+  padding:0 14px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:var(--muted);
+  font-family:var(--font-inter),Arial,sans-serif;
+  font-size:12px;
+  font-weight:500;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease;
+}
+.album-filter-bar button:hover { color:var(--ink); }
+.album-filter-bar button.is-active {
+  background:var(--ink);
+  color:#fff;
+}
+.album-filter-count {
+  font-family:var(--font-mono);
+  font-size:10px;
+  opacity:.7;
+}
+
+.album-empty-state {
+  width:min(100%,1320px);
+  margin-inline:auto;
+  padding:clamp(96px,9vw,140px) 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:10px;
+  color:var(--muted);
+}
+.album-empty-state span {
+  font:600 10px/1 var(--font-mono);
+  letter-spacing:.12em;
+}
+.album-empty-state h2 {
+  margin:4px 0 0;
+  color:var(--ink);
+  font-size:clamp(1.6rem,2.4vw,2.2rem);
+  font-weight:500;
+  letter-spacing:-.04em;
+}
+.album-empty-state p {
+  margin:0;
+  max-width:42ch;
+  font-size:14px;
+  line-height:1.65;
+}
+.album-skeleton-tile {
+  aspect-ratio:3 / 4;
+  border-radius:14px;
+  background:linear-gradient(90deg,#ecece8 0%,#e2e2dd 50%,#ecece8 100%);
+  background-size:200% 100%;
+  animation:vyv-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes vyv-shimmer {
+  0% { background-position:200% 0; }
+  100% { background-position:-200% 0; }
+}
+
+@media (max-width:700px) {
+  .event-gallery-loading { grid-template-columns:1fr; }
+  .album-filter-bar { border-radius:16px;width:100%; }
+}
